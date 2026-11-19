@@ -1,0 +1,73 @@
+{
+  "identifier" : "BrightMaps",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : {
+    "_subscriptionRenewalRate" : "MONTHLY_RENEWAL_EVERY_30_SECONDS"
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "BrightMapsPro",
+      "localizations" : [],
+      "name" : "BrightMaps Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "4.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "monthly_pro",
+          "introductoryOffer" : {
+            "duration" : "P3D",
+            "offerIdentifier" : "trial",
+            "offerMode" : "FREE_TRIAL",
+            "periodCount" : 1
+          },
+          "localizations" : [
+            {
+              "description" : "Full access to all BrightMaps comfort routing features.",
+              "displayName" : "BrightMaps Pro Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.brightmaps.app.monthly.pro",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Pro Monthly",
+          "subscriptionGroupID" : "BrightMapsPro",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "39.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "annual_pro",
+          "introductoryOffer" : {
+            "duration" : "P3D",
+            "offerIdentifier" : "trial",
+            "offerMode" : "FREE_TRIAL",
+            "periodCount" : 1
+          },
+          "localizations" : [
+            {
+              "description" : "Full access to all BrightMaps comfort routing features, billed annually.",
+              "displayName" : "BrightMaps Pro Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.brightmaps.app.annual.pro",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro Annual",
+          "subscriptionGroupID" : "BrightMapsPro",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 2,
+    "minor" : 0
+  }
+}

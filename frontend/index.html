@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="BrightMaps — pedestrian intelligence platform: shade-aware routing for walking, biking, and transit.">
+  <title>BrightMaps — Pedestrian Intelligence</title>
+
+  <link rel="icon" type="image/png" href="/BrightMaps%20Logo%20Transparent.png">
+  <link rel="apple-touch-icon" href="/BrightMaps%20Logo%20Transparent.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/walkmaps.flow.css?v=15">
+  <!-- Google Maps JS API loaded dynamically by maps.js based on /api/config -->
+</head>
+<body>
+
+<!-- ═══════════════════ MAP ═══════════════════ -->
+<div id="map" class="wm-map"></div>
+
+<!-- ═══════════════════ WEATHER FAB (top-right) ═══════════════════ -->
+<button id="wm-orb-weather" class="wm-weather-fab" aria-label="Weather">
+  <svg class="wm-hub-weather-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  <span class="wm-orb-dot"></span>
+  <span class="wm-orb-text" id="wm-weather-text"></span>
+</button>
+
+<!-- ═══════════════════ FLOATING SEARCH CARD (Apple Maps style) ═══════════════════ -->
+<div class="wm-search-card">
+
+  <!-- Top row: brand mark + search pill + utility actions -->
+  <div class="wm-search-card-top">
+    <div class="wm-mark wm-mark--sm">
+      <img class="wm-logo-image wm-logo-image--shell" src="/BrightMaps%20Logo%20Transparent.png" alt="BrightMaps logo">
+    </div>
+
+    <!-- Single destination search bar -->
+    <div class="wm-search-pill">
+      <svg class="wm-search-pill-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="wm-end" class="wm-search-pill-input" type="text" placeholder="Search or enter a destination" autocomplete="off">
+      <button id="wm-end-clear" class="wm-search-pill-clear" aria-label="Clear destination">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <button id="wm-route-go" class="wm-search-route-btn" aria-label="Get routes">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+
+    <div class="wm-top-actions" aria-label="Quick actions">
+      <button id="wm-hub-btn" class="wm-hub-btn wm-hub-btn--top" type="button" aria-label="Account & saved places">
+        <span class="wm-hub-btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </span>
+      </button>
+      <details class="wm-layers">
+        <summary class="wm-hub-btn" aria-label="Layers">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </summary>
+        <div class="wm-layer-panel">
+          <div class="wm-lp-section">
+            <div class="wm-lp-heading">Map Type</div>
+            <div class="wm-map-types">
+              <button class="wm-map-type is-active" data-maptype="roadmap"><div class="wm-mt-preview wm-mt-roadmap"></div><span>Roadmap</span></button>
+              <button class="wm-map-type" data-maptype="satellite"><div class="wm-mt-preview wm-mt-satellite"></div><span>Satellite</span></button>
+              <button class="wm-map-type" data-maptype="terrain"><div class="wm-mt-preview wm-mt-terrain"></div><span>Terrain</span></button>
+              <button class="wm-map-type" data-maptype="hybrid"><div class="wm-mt-preview wm-mt-hybrid"></div><span>Hybrid</span></button>
+            </div>
+          </div>
+          <div class="wm-lp-section">
+            <div class="wm-lp-heading">Overlays</div>
+            <div class="wm-overlay-grid">
+              <button class="wm-overlay-btn" data-layer="traffic"><div class="wm-ob-icon wm-ob-traffic"></div>Traffic</button>
+              <button class="wm-overlay-btn" data-layer="transit"><div class="wm-ob-icon wm-ob-transit"></div>Transit</button>
+              <button class="wm-overlay-btn" data-layer="gmapsBike"><div class="wm-ob-icon wm-ob-bike"></div>Bike Paths</button>
+              <button class="wm-overlay-btn" data-layer="shadows"><div class="wm-ob-icon wm-ob-shade"></div>Shade</button>
+              <button class="wm-overlay-btn" data-layer="crime"><div class="wm-ob-icon wm-ob-safety"></div>Safety</button>
+              <button class="wm-overlay-btn" data-layer="bike"><div class="wm-ob-icon wm-ob-infra"></div>Insite Bike</button>
+            </div>
+          </div>
+          <div class="wm-lp-section wm-lp-theme">
+            <button id="wm-dark-toggle" class="wm-overlay-btn wm-dark-btn" data-layer="dark"><div class="wm-ob-icon wm-ob-dark"></div>Dark Mode</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Mode strip: 4 horizontal transit mode buttons -->
+  <div class="wm-mode-strip">
+    <button class="wm-mode-chip is-active" data-mode="pedestrian">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.5"/><path d="M9 20l3-8 3 8M9.5 14h5"/></svg>
+      <span>Walk</span>
+    </button>
+    <button class="wm-mode-chip" data-mode="transit">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="2"/><line x1="4" y1="11" x2="20" y2="11"/><circle cx="8.5" cy="14" r="1"/><circle cx="15.5" cy="14" r="1"/><path d="M7 20l-1 2M17 20l1 2"/></svg>
+      <span>Transit</span>
+    </button>
+    <button class="wm-mode-chip" data-mode="cyclist">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l3-7h4l3 7"/><path d="M9 10l3-4"/></svg>
+      <span>Bike</span>
+    </button>
+    <button class="wm-mode-chip" data-mode="car">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2M5 17v2m14-2v2"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/></svg>
+      <span>Drive</span>
+    </button>
+  </div>
+
+  <!-- Suggestions dropdown -->
+  <div id="wm-suggest" class="wm-suggest" hidden></div>
+
+</div><!-- /.wm-search-card -->
+
+<!-- ═══════════════════ EDIT ROUTE PANEL (revealed on tap) ═══════════════════ -->
+<div id="wm-route-editor" class="wm-route-editor" hidden>
+  <div class="wm-route-editor-inner">
+    <div class="wm-route-editor-head">
+      <span class="wm-route-editor-title">Edit Route</span>
+      <button id="wm-route-editor-close" class="wm-mini-btn" aria-label="Close editor">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Start field -->
+    <div class="wm-field">
+      <div class="wm-field-icon">A</div>
+      <input id="wm-start" class="wm-input" type="text" placeholder="Start location" autocomplete="off">
+      <button id="wm-pin-start" class="wm-pin-btn" aria-label="Pick start on map">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2"/></svg>
+      </button>
+      <button id="wm-start-clear" class="wm-mini-btn" aria-label="Clear start">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Swap button -->
+    <button id="wm-swap" class="wm-swap-btn" aria-label="Swap start and end">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 3 7 21"/><polyline points="3 7 7 3 11 7"/><polyline points="17 21 17 3"/><polyline points="13 17 17 21 21 17"/></svg>
+    </button>
+
+    <!-- End (mirror of search pill) -->
+    <div class="wm-field">
+      <div class="wm-field-icon wm-field-icon-d">B</div>
+      <input id="wm-end-editor" class="wm-input" type="text" placeholder="Destination" autocomplete="off" readonly tabindex="-1">
+    </div>
+
+    <!-- Stops container (dynamic) -->
+    <div id="wm-stops-container"></div>
+
+    <!-- Add stop button -->
+    <button id="wm-add-stop" class="wm-add-stop-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add stop
+    </button>
+
+    <!-- Depart later -->
+    <div class="wm-route-editor-actions">
+      <button id="wm-depart-later" class="wm-depart-later">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Depart later
+      </button>
+      <button id="wm-pin-end" class="wm-depart-later" aria-label="Pick destination on map">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2"/></svg>
+        Pin on map
+      </button>
+    </div>
+
+    <!-- Depart menu (hidden by default) -->
+    <div id="wm-depart-menu" class="wm-depart-menu" hidden>
+      <input id="wm-depart" class="wm-time-input" type="datetime-local">
+      <button id="wm-now" class="wm-ghost wm-now-btn">Now</button>
+    </div>
+  </div>
+</div><!-- /.wm-route-editor -->
+
+<!-- Hidden Go button (kept for backward compat, never shown) -->
+<button id="wm-go" class="wm-go" hidden disabled aria-hidden="true"></button>
+
+<!-- ═══════════════════ MAP FLOATING BUTTONS ═══════════════════ -->
+<div class="wm-map-fab-stack">
+  <button id="wm-locate" class="wm-fab" aria-label="Locate me">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+  </button>
+  <button id="wm-edit-route" class="wm-fab" aria-label="Edit route" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+  </button>
+</div>
+
+<!-- ═══════════════════ RESULTS BOTTOM SHEET ═══════════════════ -->
+<div id="wm-results" class="wm-results-sheet" hidden>
+  <div class="wm-results-handle" aria-hidden="true"></div>
+  <div class="wm-results-head">
+    <span class="wm-results-title">Routes</span>
+    <div class="wm-results-head-actions">
+      <button id="wm-edit-route-from-results" class="wm-results-edit-btn" aria-label="Edit route">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit
+      </button>
+      <button id="wm-results-close" class="wm-mini-btn" aria-label="Close results">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wm-carousel-wrap">
+    <button id="wm-carousel-prev" class="wm-carousel-arrow wm-carousel-prev" aria-label="Previous route">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div id="wm-cards" class="wm-carousel"></div>
+    <button id="wm-carousel-next" class="wm-carousel-arrow wm-carousel-next" aria-label="Next route">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+  <div class="wm-dots"></div>
+</div>
+
+<button
+  id="wm-local-vibe-peek"
+  class="wm-local-vibe-peek"
+  type="button"
+  aria-haspopup="dialog"
+  aria-controls="wm-local-vibe"
+  aria-expanded="false"
+>
+  <span class="wm-local-vibe-peek-kicker">Local Vibe</span>
+  <strong id="wm-local-vibe-peek-title" class="wm-local-vibe-peek-title">Reading your current area…</strong>
+  <span id="wm-local-vibe-peek-meta" class="wm-local-vibe-peek-meta">BrightMaps neighborhood intelligence</span>
+  <span id="wm-local-vibe-peek-pills" class="wm-local-vibe-peek-pills">
+    <span class="wm-local-vibe-pill">Walk —</span>
+    <span class="wm-local-vibe-pill">Move —</span>
+    <span class="wm-local-vibe-pill">Bike —</span>
+  </span>
+</button>
+
+<div id="wm-local-vibe" class="wm-local-vibe" hidden>
+  <button id="wm-local-vibe-scrim" class="wm-local-vibe-scrim" type="button" aria-label="Close Local Vibe"></button>
+  <section class="wm-local-vibe-sheet" aria-labelledby="wm-local-vibe-title" aria-modal="true" role="dialog">
+    <div class="wm-local-vibe-handle" aria-hidden="true"></div>
+    <header class="wm-local-vibe-header">
+      <div class="wm-local-vibe-header-copy">
+        <div class="wm-local-vibe-kicker">BrightMaps city read</div>
+        <h2 id="wm-local-vibe-title" class="wm-local-vibe-title">Local Vibe</h2>
+        <p id="wm-local-vibe-subtitle" class="wm-local-vibe-subtitle">Current area, transit pulse, and neighborhood context.</p>
+      </div>
+      <button id="wm-local-vibe-close" class="wm-local-vibe-close" type="button" aria-label="Minimize Local Vibe">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+      </button>
+    </header>
+
+    <div class="wm-local-vibe-search-shell">
+      <div class="wm-local-vibe-search-wrap">
+        <svg class="wm-local-vibe-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="wm-local-vibe-search" class="wm-local-vibe-search" type="text" placeholder="Search any address or neighborhood" autocomplete="off">
+      </div>
+      <div id="wm-local-vibe-suggest" class="wm-local-vibe-suggest" hidden></div>
+      <div class="wm-local-vibe-actions">
+        <button id="wm-local-vibe-follow" class="wm-local-vibe-action" type="button">Follow map</button>
+        <button id="wm-local-vibe-locate" class="wm-local-vibe-action wm-local-vibe-action--accent" type="button">My location</button>
+      </div>
+    </div>
+
+    <div id="wm-local-vibe-status" class="wm-local-vibe-status" hidden></div>
+    <div id="wm-local-vibe-body" class="wm-local-vibe-body">
+      <div class="wm-local-vibe-loading">
+        <div class="wm-local-vibe-loading-orb"></div>
+        <div>
+          <strong>Building your area snapshot</strong>
+          <p>Pulling BrightMaps, Census, transit, and walkability signals together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ POI PANEL ═══════════════════ -->
+<div id="wm-poi-panel" class="wm-poi-panel" hidden>
+  <div class="wm-poi-sheet">
+    <button id="wm-poi-close" class="wm-poi-close" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <!-- Hero: photos or gradient -->
+    <div id="wm-poi-hero" class="wm-poi-hero">
+      <div id="wm-poi-photos-scroll" class="wm-poi-photos-scroll" hidden></div>
+      <div id="wm-poi-hero-gradient" class="wm-poi-hero-gradient"></div>
+      <div class="wm-poi-hero-content">
+        <h2 id="wm-poi-name" class="wm-poi-name"></h2>
+        <div class="wm-poi-meta">
+          <span id="wm-poi-category" class="wm-poi-category"></span>
+          <span id="wm-poi-price" class="wm-poi-price" hidden></span>
+          <span id="wm-poi-status" class="wm-poi-status" hidden></span>
+        </div>
+        <div id="wm-poi-rating" class="wm-poi-rating" hidden></div>
+      </div>
+    </div>
+
+    <!-- Action bar -->
+    <div id="wm-poi-actions" class="wm-poi-actions">
+      <button id="wm-poi-directions" class="wm-poi-action wm-poi-action--primary" data-action="directions">
+        <svg class="wm-poi-act-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        Directions
+      </button>
+      <button id="wm-poi-streetview" class="wm-poi-action" data-action="streetview">
+        <svg class="wm-poi-act-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        Street View
+      </button>
+      <button id="wm-poi-share" class="wm-poi-action" data-action="share">
+        <svg class="wm-poi-act-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Share
+      </button>
+      <button class="wm-poi-action" data-action="rate">
+        <svg class="wm-poi-act-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Rate
+      </button>
+    </div>
+
+    <!-- Info rows -->
+    <div class="wm-poi-body">
+      <div id="wm-poi-hours-wrap" class="wm-poi-info-row" hidden>
+        <svg class="wm-poi-info-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div><div id="wm-poi-status-inline" class="wm-poi-status-inline"></div><div id="wm-poi-hours" class="wm-poi-hours"></div></div>
+      </div>
+      <div id="wm-poi-address-row" class="wm-poi-info-row" hidden>
+        <svg class="wm-poi-info-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div id="wm-poi-address" class="wm-poi-address"></div>
+      </div>
+      <div id="wm-poi-phone-row" class="wm-poi-info-row" hidden>
+        <svg class="wm-poi-info-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 14a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 3.33h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div id="wm-poi-phone" class="wm-poi-phone"></div>
+      </div>
+      <div id="wm-poi-website-row" class="wm-poi-info-row" hidden>
+        <svg class="wm-poi-info-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <div id="wm-poi-website" class="wm-poi-website"></div>
+      </div>
+
+      <!-- Reviews -->
+      <div id="wm-poi-reviews" class="wm-poi-reviews"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ WEATHER PANEL ═══════════════════ -->
+<div id="wm-weather-panel" class="wm-weather-panel" hidden>
+  <div class="wm-weather-sheet"></div>
+</div>
+
+<!-- ═══════════════════ AUTH MODAL ═══════════════════ -->
+<dialog id="wm-auth" class="wm-modal">
+  <form id="wm-auth-card" class="wm-modal-card wm-auth-card" data-mode="login">
+    <div class="wm-modal-top">
+      <div>
+        <div class="wm-auth-kicker">
+          <img class="wm-auth-kicker-logo" src="/BrightMaps%20Logo%20Transparent.png" alt="" aria-hidden="true">
+          <span>BrightMaps Account</span>
+        </div>
+        <div id="wm-auth-title" class="wm-modal-title">Welcome back</div>
+        <div id="wm-auth-sub" class="wm-modal-sub">Sign in to sync saved places, commute memory, and your preferred BrightMaps defaults.</div>
+      </div>
+      <button class="wm-mini-btn" type="button" onclick="this.closest('dialog').close()" aria-label="Close">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="wm-auth-shell">
+      <section class="wm-auth-hero" aria-hidden="true">
+        <div class="wm-auth-hero-copy">
+          <div class="wm-auth-hero-title">Bright routes, always in sync</div>
+          <div class="wm-auth-hero-sub">Saved places, commute shortcuts, premium safety signals, and polished travel defaults that follow you everywhere.</div>
+        </div>
+        <div class="wm-auth-crest">
+          <img class="wm-logo-image wm-logo-image--auth" src="/BrightMaps%20Logo%20Transparent.png" alt="">
+        </div>
+      </section>
+
+      <div class="wm-auth-tabs">
+        <button id="wm-tab-login" class="wm-auth-tab is-active" type="button">Sign In</button>
+        <button id="wm-tab-register" class="wm-auth-tab" type="button">Create Account</button>
+      </div>
+
+      <div class="wm-auth-provider-stack" aria-label="Sign in with a provider">
+        <button id="wm-auth-google" class="wm-auth-provider" data-auth-provider="google" type="button">
+          <span class="wm-auth-provider-badge wm-auth-provider-badge--google" aria-hidden="true">G</span>
+          <span class="wm-auth-provider-copy">
+            <strong data-provider-label>Continue with Google</strong>
+            <span>Fastest way to bring your routes with you</span>
+          </span>
+          <span class="wm-auth-provider-arrow" aria-hidden="true">→</span>
+        </button>
+        <button id="wm-auth-microsoft" class="wm-auth-provider" data-auth-provider="microsoft" type="button">
+          <span class="wm-auth-provider-badge wm-auth-provider-badge--microsoft" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="wm-auth-provider-copy">
+            <strong data-provider-label>Continue with Microsoft</strong>
+            <span>Outlook, Live, and Microsoft 365 accounts</span>
+          </span>
+          <span class="wm-auth-provider-arrow" aria-hidden="true">→</span>
+        </button>
+        <button id="wm-auth-apple" class="wm-auth-provider" data-auth-provider="apple" type="button">
+          <span class="wm-auth-provider-badge wm-auth-provider-badge--apple" aria-hidden="true">A</span>
+          <span class="wm-auth-provider-copy">
+            <strong data-provider-label>Continue with Apple</strong>
+            <span>Private relay friendly and great on mobile</span>
+          </span>
+          <span class="wm-auth-provider-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="wm-auth-divider"><span>or keep it classic with email</span></div>
+
+      <div class="wm-auth-body">
+        <label class="wm-label">
+          Email
+          <input id="wm-auth-email" class="wm-input-plain" type="email" placeholder="you@example.com" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email">
+        </label>
+        <label class="wm-label">
+          Password
+          <input id="wm-auth-pass" class="wm-input-plain" type="password" placeholder="Password" autocomplete="current-password">
+        </label>
+        <label id="wm-auth-confirm-wrap" class="wm-label" hidden>
+          Confirm password
+          <input id="wm-auth-confirm" class="wm-input-plain" type="password" placeholder="Repeat password" autocomplete="new-password">
+        </label>
+
+        <div id="wm-auth-password-panel" class="wm-auth-password-panel" hidden>
+          <div class="wm-auth-password-note">For password accounts, use a long passphrase with upper, lower, and a number. We also send a verification email after sign-up.</div>
+          <div class="wm-auth-password-rules" aria-live="polite">
+            <span class="wm-auth-password-rule" data-password-rule="length">10+ characters</span>
+            <span class="wm-auth-password-rule" data-password-rule="lower">Lowercase</span>
+            <span class="wm-auth-password-rule" data-password-rule="upper">Uppercase</span>
+            <span class="wm-auth-password-rule" data-password-rule="number">Number</span>
+          </div>
+        </div>
+
+        <div id="wm-auth-status" class="wm-small wm-auth-status" aria-live="polite"></div>
+
+        <div class="wm-auth-actions">
+          <button id="wm-auth-guest" class="wm-ghost wm-auth-guest" type="button">Continue as guest</button>
+          <button class="wm-primary wm-auth-submit" type="submit">
+            <span id="wm-auth-submit-label">Sign in with email</span>
+          </button>
+        </div>
+
+        <div class="wm-auth-footnote">Guest mode is always available. Upgrade later for saved places, commute planning, and cross-device sync.</div>
+
+        <div class="wm-auth-secondary">
+          <button id="wm-auth-logout" class="wm-auth-logout" type="button">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- ═══════════════════ BILLING MODAL ═══════════════════ -->
+<dialog id="wm-billing" class="wm-modal">
+  <form id="wm-billing-card" class="wm-modal-card">
+    <div class="wm-modal-top">
+      <div>
+        <div class="wm-modal-title">Billing</div>
+        <div class="wm-modal-sub">Manage your subscription</div>
+      </div>
+      <button class="wm-mini-btn" type="button" onclick="this.closest('dialog').close()" aria-label="Close">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="wm-auth-body">
+      <label class="wm-label">
+        Name on card
+        <input id="wm-billing-name" class="wm-input-plain" type="text" placeholder="Name">
+      </label>
+      <label class="wm-label">
+        Last 4 digits
+        <input id="wm-billing-last4" class="wm-input-plain" type="text" inputmode="numeric" maxlength="4" placeholder="1234">
+      </label>
+      <div id="wm-billing-status" class="wm-small"></div>
+      <button class="wm-primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ═══════════════════ NAVIGATION OVERLAY ═══════════════════ -->
+<div id="wm-nav-overlay" class="wm-nav-overlay" hidden>
+  <div class="wm-nav-top">
+    <div class="wm-nav-sign">
+      <div class="wm-nav-sign-arrow">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="12 19 12 5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </div>
+      <div class="wm-nav-sign-body">
+        <div class="wm-nav-instruction">Head north</div>
+        <div class="wm-nav-step-dist">0 ft</div>
+      </div>
+    </div>
+    <div class="wm-nav-next">Then: continue straight</div>
+  </div>
+
+  <div class="wm-nav-bottom">
+    <div class="wm-nav-progress-track">
+      <div class="wm-nav-progress-bar"></div>
+    </div>
+    <div class="wm-nav-stats">
+      <div class="wm-nav-stat">
+        <span class="wm-nav-stat-label">ETA</span>
+        <span class="wm-nav-stat-value">--</span>
+      </div>
+      <div class="wm-nav-stat">
+        <span class="wm-nav-stat-label">Dist</span>
+        <span class="wm-nav-stat-value">--</span>
+      </div>
+      <div class="wm-nav-stat">
+        <span class="wm-nav-stat-label">Time</span>
+        <span class="wm-nav-stat-value">--</span>
+      </div>
+    </div>
+    <div class="wm-nav-actions">
+      <button id="wm-nav-mute" class="wm-nav-btn" aria-label="Mute">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+      <button id="wm-nav-recenter" class="wm-nav-btn" aria-label="Recenter">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+      </button>
+      <button id="wm-nav-reroute" class="wm-nav-btn" aria-label="Reroute">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+      <button id="wm-nav-stop" class="wm-nav-btn wm-nav-btn-stop" aria-label="Stop navigation">
+        Stop
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MOBILE LOCATION SETUP ═══════════════════ -->
+<div id="wm-setup" class="wm-setup" hidden>
+  <div class="wm-setup-card" role="dialog" aria-modal="true" aria-labelledby="wm-setup-title">
+    <div class="wm-setup-kicker">
+      <img class="wm-auth-kicker-logo" src="/BrightMaps%20Logo%20Transparent.png" alt="" aria-hidden="true">
+      <span>BrightMaps setup</span>
+    </div>
+    <div id="wm-setup-title" class="wm-setup-title">Start from where you actually are</div>
+    <div id="wm-setup-sub" class="wm-setup-sub">Allow location on mobile so BrightMaps can open near your real position instead of a generic fallback.</div>
+    <div class="wm-setup-actions">
+      <button id="wm-setup-allow" class="wm-setup-primary" type="button">Use my location</button>
+      <button id="wm-setup-skip" class="wm-ghost" type="button">Not now</button>
+    </div>
+    <div id="wm-setup-status" class="wm-setup-status" hidden></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ LOADING OVERLAY ═══════════════════ -->
+<div id="wm-loading" class="wm-loading" hidden>
+  <div class="wm-loading-card">
+    <div class="wm-spinner" aria-hidden="true">
+      <img class="wm-logo-image wm-logo-image--spinner" src="/BrightMaps%20Logo%20Transparent.png" alt="">
+    </div>
+    <div class="wm-loading-copy">
+      <div class="wm-loading-title">BrightMaps is finding your location</div>
+      <div class="wm-loading-sub">We will open the map with the best available starting point, then refine in the background.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ TOAST + HUD ═══════════════════ -->
+<div id="wm-toast" class="wm-toast"></div>
+<div id="wm-hud" class="wm-hud" hidden>
+  <div id="wm-hud-pill" class="wm-hud-pill"></div>
+</div>
+
+<!-- ═══════════════════ SAFETY REPORT BUTTON ═══════════════════ -->
+<button id="wm-report-btn" class="wm-report-btn" aria-label="Report safety issue" hidden>
+  <svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+</button>
+
+<!-- ═══════════════════ REPORT MODAL ═══════════════════ -->
+<div class="wm-report-backdrop" id="wm-report-backdrop"></div>
+<div id="wm-report-modal" class="wm-report-modal">
+  <div class="wm-report-handle"></div>
+  <h2 class="wm-report-title">Report an Issue</h2>
+  <p class="wm-report-sub">Help keep your community safe</p>
+  <div class="wm-report-cats"></div>
+  <div>
+    <div class="wm-report-severity-label">Severity</div>
+    <div class="wm-report-severity">
+      <button class="wm-severity-chip" data-level="low">Low</button>
+      <button class="wm-severity-chip" data-level="medium">Medium</button>
+      <button class="wm-severity-chip" data-level="high">High</button>
+    </div>
+  </div>
+  <textarea class="wm-report-desc" placeholder="Optional description..."></textarea>
+  <button class="wm-report-submit" disabled>Submit Report</button>
+</div>
+
+<!-- ═══════════════════ SAFETY FEED ═══════════════════ -->
+<div id="wm-safety-feed" class="wm-safety-feed" hidden>
+  <div class="wm-safety-feed-header">
+    <span class="wm-safety-feed-title">Nearby Reports</span>
+    <button class="wm-safety-feed-close" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="wm-safety-feed-scroll"></div>
+</div>
+
+<!-- ═══════════════════ WALK WITH ME BUTTON ═══════════════════ -->
+<button id="wm-walkwithme-btn" class="wm-report-btn" style="bottom:164px;background:linear-gradient(135deg,var(--a),var(--b))" aria-label="Walk With Me" hidden>
+  <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+</button>
+
+<!-- ═══════════════════ WALK WITH ME PANEL ═══════════════════ -->
+<div id="wm-walkwithme-panel" class="wm-walkwithme-panel">
+  <div class="wm-walkwithme-handle"></div>
+  <h2 class="wm-walkwithme-title">Walk With Me</h2>
+  <div class="wm-share-link">
+    <span class="wm-share-link-url">Share your live location...</span>
+    <button class="wm-share-link-copy">Copy</button>
+  </div>
+  <div class="wm-emergency-contacts"></div>
+  <div class="wm-walkwithme-actions">
+    <button id="wm-sos-btn" class="wm-sos-btn">
+      SOS
+      <span class="wm-sos-btn-label">Hold to alert emergency</span>
+    </button>
+    <button id="wm-fake-call-btn" class="wm-fakecall-btn">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Fake Call
+    </button>
+    <button id="wm-walk-stop-btn" class="wm-walkwithme-stop">Stop Sharing</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ SOS OVERLAY ═══════════════════ -->
+<div class="wm-sos-overlay">
+  <div class="wm-sos-overlay-icon">
+    <svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+  </div>
+  <div class="wm-sos-overlay-title">EMERGENCY SOS</div>
+  <div class="wm-sos-overlay-phone">911</div>
+  <div class="wm-sos-overlay-sub">Contacting emergency services...</div>
+  <button class="wm-sos-overlay-cancel">Cancel</button>
+</div>
+
+<!-- ═══════════════════ FAKE CALL OVERLAY ═══════════════════ -->
+<div class="wm-fakecall-overlay">
+  <div class="wm-fakecall-avatar">
+    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+  </div>
+  <div class="wm-fakecall-name">Mom</div>
+  <div class="wm-fakecall-status">Incoming call...</div>
+  <div class="wm-fakecall-actions">
+    <button class="wm-fakecall-action wm-fakecall-action--decline">
+      <div class="wm-fakecall-action-circle">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" transform="rotate(135 12 12)"/></svg>
+      </div>
+      <span>Decline</span>
+    </button>
+    <button class="wm-fakecall-action wm-fakecall-action--accept">
+      <div class="wm-fakecall-action-circle">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <span>Accept</span>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════ COLLECTIONS PANEL ═══════════════════ -->
+<div id="wm-collections-panel" class="wm-collections-panel" hidden>
+  <div class="wm-collections-header">
+    <div class="wm-collections-title-group">
+      <span class="wm-collections-title">Places &amp; Commute</span>
+      <span class="wm-collections-subtitle">Save repeat locations, plan your day, and manage your account.</span>
+    </div>
+    <button id="wm-collections-btn" class="wm-collections-close" type="button" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="wm-collections-scroll">
+    <div class="wm-hub-tabs">
+      <button class="wm-hub-tab is-active" type="button" data-hub-action="toggle-tab" data-hub-tab="saved">Places</button>
+      <button class="wm-hub-tab" type="button" data-hub-action="toggle-tab" data-hub-tab="commute">Commute</button>
+      <button class="wm-hub-tab" type="button" data-hub-action="toggle-tab" data-hub-tab="account">Account</button>
+    </div>
+    <section class="wm-hub-panel is-active" data-hub-panel="saved"></section>
+    <section class="wm-hub-panel" data-hub-panel="commute"></section>
+    <section class="wm-hub-panel" data-hub-panel="account"></section>
+  </div>
+</div>
+
+<!-- ═══════════════════ RATE MODAL ═══════════════════ -->
+<div class="wm-rate-backdrop"></div>
+<div id="wm-rate-modal" class="wm-rate-modal">
+  <div class="wm-rate-handle"></div>
+  <h2 class="wm-rate-title">Rate this route</h2>
+  <p class="wm-rate-sub">Share your walking experience</p>
+  <div class="wm-rating-rows">
+    <div class="wm-rating-row wm-rating-row--safety">
+      <span class="wm-rating-label">Safety</span>
+      <div class="wm-rating-circles">
+        <button class="wm-rating-circle" data-value="1"></button>
+        <button class="wm-rating-circle" data-value="2"></button>
+        <button class="wm-rating-circle" data-value="3"></button>
+        <button class="wm-rating-circle" data-value="4"></button>
+        <button class="wm-rating-circle" data-value="5"></button>
+      </div>
+    </div>
+    <div class="wm-rating-row wm-rating-row--comfort">
+      <span class="wm-rating-label">Comfort</span>
+      <div class="wm-rating-circles">
+        <button class="wm-rating-circle" data-value="1"></button>
+        <button class="wm-rating-circle" data-value="2"></button>
+        <button class="wm-rating-circle" data-value="3"></button>
+        <button class="wm-rating-circle" data-value="4"></button>
+        <button class="wm-rating-circle" data-value="5"></button>
+      </div>
+    </div>
+    <div class="wm-rating-row wm-rating-row--vibe">
+      <span class="wm-rating-label">Vibe</span>
+      <div class="wm-rating-circles">
+        <button class="wm-rating-circle" data-value="1"></button>
+        <button class="wm-rating-circle" data-value="2"></button>
+        <button class="wm-rating-circle" data-value="3"></button>
+        <button class="wm-rating-circle" data-value="4"></button>
+        <button class="wm-rating-circle" data-value="5"></button>
+      </div>
+    </div>
+  </div>
+  <textarea class="wm-rate-comment" placeholder="Optional comment..."></textarea>
+  <button class="wm-rate-submit" disabled>Submit Rating</button>
+</div>
+
+<!-- ═══════════════════ APP JS ═══════════════════ -->
+<script src="/js/runtime-config.js"></script>
+<script type="module" src="/js/flow/app.js?v=12"></script>
+
+</body>
+</html>

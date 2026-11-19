@@ -1,0 +1,37 @@
+# Node / frontend
+node_modules/
+frontend/
+frontend_backup_20260317/
+www/
+website/
+design-system/
+
+# iOS / native
+ios/
+ios-native/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# Secrets — never bake into the image; set as Railway env vars
+*.json
+.env
+.env.*
+insite-walkmaps-firebase-adminsdk-*.json
+
+# Misc
+.git/
+*.md
+*.jpeg
+*.jpg
+*.png
+tests/
+scripts/
+build.mjs
+capacitor.config.ts
+tsconfig.json
+package*.json

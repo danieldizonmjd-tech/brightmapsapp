@@ -1,0 +1,328 @@
+:root {
+    --ii-bg:
+        radial-gradient(115% 110% at 9% 5%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 44%),
+        radial-gradient(95% 100% at 90% 88%, color-mix(in srgb, var(--accent-teal) 24%, transparent) 0%, transparent 40%),
+        var(--body-bg);
+    --ii-panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(224, 235, 255, 0.91));
+    --ii-panel-border: color-mix(in srgb, var(--accent) 34%, rgba(255, 255, 255, 0.42));
+    --ii-metric-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(223, 235, 255, 0.84));
+    --ii-metric-border: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+[data-theme="dark"] {
+    --ii-bg:
+        radial-gradient(120% 120% at 10% 6%, color-mix(in srgb, var(--accent) 30%, transparent) 0%, transparent 42%),
+        radial-gradient(90% 100% at 88% 84%, color-mix(in srgb, var(--accent-green) 24%, transparent) 0%, transparent 36%),
+        var(--body-bg);
+    --ii-panel-bg: linear-gradient(160deg, rgba(16, 22, 42, 0.88), rgba(26, 34, 63, 0.78));
+    --ii-panel-border: color-mix(in srgb, var(--accent-blue) 40%, rgba(255, 255, 255, 0.10));
+    --ii-metric-bg: linear-gradient(150deg, rgba(16, 24, 46, 0.92), rgba(24, 36, 70, 0.76));
+    --ii-metric-border: color-mix(in srgb, var(--accent-blue) 34%, transparent);
+}
+
+body.insite-integrated-ready {
+    background: var(--ii-bg);
+}
+
+.insite-intel-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 26%, rgba(255, 255, 255, 0.85)), rgba(255, 255, 255, 0.72));
+    color: var(--accent);
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+[data-theme="dark"] .insite-intel-toggle {
+    background: linear-gradient(140deg, color-mix(in srgb, var(--accent-blue) 22%, rgba(16, 24, 44, 0.84)), rgba(18, 28, 52, 0.82));
+}
+
+.insite-intel {
+    position: fixed;
+    top: calc(88px + var(--safe-top));
+    right: 14px;
+    width: min(390px, calc(100vw - 28px));
+    height: calc(100dvh - 104px - var(--safe-top) - var(--safe-bottom));
+    z-index: 1025;
+    border-radius: 24px;
+    border: 1px solid var(--ii-panel-border);
+    background: var(--ii-panel-bg);
+    box-shadow: 0 16px 44px rgba(20, 34, 90, 0.2);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    transform: translateX(calc(100% + 18px));
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+    opacity: 0;
+    pointer-events: none;
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    overflow: hidden;
+}
+
+.insite-intel.open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.ii-head {
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--ii-panel-border) 72%, transparent);
+}
+
+.ii-title {
+    margin: 0;
+    font-size: clamp(1rem, 0.96rem + 0.35vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.ii-sub {
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.ii-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    padding: 10px 12px 12px;
+}
+
+.ii-tab {
+    border: 1px solid color-mix(in srgb, var(--ii-panel-border) 65%, transparent);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--ii-metric-bg) 78%, transparent);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+.ii-tab.active {
+    color: var(--text-primary);
+    border-color: color-mix(in srgb, var(--accent) 44%, transparent);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.ii-body {
+    overflow: auto;
+    padding: 0 12px 12px;
+}
+
+.ii-pane {
+    display: none;
+}
+
+.ii-pane.active {
+    display: block;
+}
+
+.ii-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.ii-metric {
+    border: 1px solid var(--ii-metric-border);
+    background: var(--ii-metric-bg);
+    border-radius: 14px;
+    padding: 10px;
+}
+
+.ii-metric-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.ii-metric-value {
+    margin-top: 6px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.ii-ring-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.ii-ring {
+    --p: 0;
+    --c: var(--accent);
+    width: 78px;
+    height: 78px;
+    margin: 0 auto;
+    border-radius: 999px;
+    position: relative;
+    background: conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--ii-metric-bg) 52%, transparent) 0);
+    display: grid;
+    place-items: center;
+}
+
+.ii-ring::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--ii-metric-bg) 84%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ii-metric-border) 46%, transparent);
+}
+
+.ii-ring-val {
+    position: relative;
+    z-index: 1;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.ii-ring-name {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.ii-list {
+    display: grid;
+    gap: 8px;
+}
+
+.ii-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid var(--ii-metric-border);
+    background: var(--ii-metric-bg);
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: 12px;
+}
+
+.ii-vibes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.ii-scorecards {
+    margin-top: 10px;
+    display: grid;
+    gap: 8px;
+}
+
+.ii-score-row {
+    border: 1px solid var(--ii-metric-border);
+    background: var(--ii-metric-bg);
+    border-radius: 12px;
+    padding: 8px 10px 9px;
+}
+
+.ii-score-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.ii-score-head strong {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ii-score-track {
+    margin-top: 6px;
+    height: 5px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ii-metric-bg) 35%, rgba(0, 0, 0, 0.15));
+    overflow: hidden;
+}
+
+.ii-score-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 60%, var(--accent-green)), color-mix(in srgb, var(--accent-blue) 70%, var(--accent)));
+}
+
+.ii-tag {
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    color: var(--text-primary);
+}
+
+.ii-empty {
+    border: 1px dashed var(--ii-metric-border);
+    border-radius: 12px;
+    padding: 12px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+@media (max-width: 920px) {
+    .insite-intel {
+        top: auto;
+        bottom: calc(14px + var(--safe-bottom));
+        height: min(56dvh, 520px);
+        border-radius: 18px;
+    }
+}
+
+/* ── Mobile scroll fixes ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Route results sheet: make scrollable on mobile */
+  .wm-results-sheet {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: 85vh;
+    overscroll-behavior: contain;
+  }
+
+  /* Route cards carousel: allow vertical scroll on mobile */
+  .wm-carousel {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: 60vh;
+    overscroll-behavior: contain;
+  }
+
+  /* Local vibe sheet */
+  .wm-local-vibe-sheet {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: 80vh;
+    overscroll-behavior: contain;
+  }
+
+  /* POI sheet */
+  .wm-poi-sheet {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: 80vh;
+    overscroll-behavior: contain;
+  }
+
+  /* General panels */
+  .wm-route-editor-sheet {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: 80vh;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Touch-action fix for map containers */
+.wm-results-sheet, .wm-carousel, .wm-local-vibe-sheet {
+  touch-action: pan-y;
+}

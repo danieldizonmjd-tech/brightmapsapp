@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+*firebase-adminsdk*.json
+
+# Data
+data/*.db
+data/*.db-journal
+data/*.db-wal
+backend/data/*.db
+backend/data/*.db-journal
+backend/data/*.db-wal
+.cache/
+
+# Backup files
+index(*).html
+index?2.html
+index?3.html
+*.db?backup*
+
+# Editor & OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+package-lock*.json
+
+# Build
+dist/
+frontend/dist/
+www/
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+ios-native/Pods/
+ios-native/BrightMaps/build/
+ios-native/DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcuserstate
+
+# Temp files
+tmpclaude-*
+.claude/
+BrightMaps Technical Spec.docx
+nul
+*.jpeg

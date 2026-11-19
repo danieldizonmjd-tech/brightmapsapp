@@ -1,0 +1,41 @@
+# Mirrors .dockerignore — this file controls what `railway up` uploads to
+# Railway's build servers *before* the Docker build step even starts, which
+# is a separate stage .dockerignore doesn't cover. Without it, `railway up`
+# was uploading the whole ~1.1GB repo (iOS app, node_modules, onboarding
+# assets, etc.) for a backend that only ever COPYs backend/ and data/ —
+# large enough to intermittently fail the upload outright.
+
+# Node / frontend
+node_modules/
+frontend/
+frontend_backup_20260317/
+www/
+website/
+design-system/
+
+# iOS / native
+ios/
+ios-native/
+
+# Large non-backend assets
+onboarding-graphics/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# Secrets — never bake into the image; set as Railway env vars
+.env
+.env.*
+insite-walkmaps-firebase-adminsdk-*.json
+
+# Misc
+tests/
+scripts/
+build.mjs
+capacitor.config.ts
+tsconfig.json
+package*.json

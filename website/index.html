@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BrightMaps — Find the shadiest, safest route. Wherever you walk." />
+  <title>BrightMaps — Walk the city differently.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="BrightMaps home">
+        <svg class="nav-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="16" fill="#0d2818" stroke="#4ade80" stroke-width="1.5"/>
+          <ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#4ade80" stroke-width="0.8" opacity="0.5"/>
+          <path d="M20 4 Q24 12 24 20 Q24 28 20 36 Q16 28 16 20 Q16 12 20 4" fill="none" stroke="#4ade80" stroke-width="0.8" opacity="0.5"/>
+          <line x1="4" y1="20" x2="36" y2="20" stroke="#4ade80" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="24" cy="16" r="5" fill="#4ade80"/>
+          <circle cx="24" cy="16" r="2" fill="#0d2818"/>
+          <path d="M24 21 L24 28" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="nav-logo-name">BrightMaps</span>
+      </a>
+      <a href="#get-it" class="nav-cta">Get Early Access</a>
+    </div>
+  </nav>
+
+  <!-- ===== SECTION 1: HERO ===== -->
+  <section class="hero" id="hero">
+
+    <!-- Floating organic blobs -->
+    <div class="hero-blobs" aria-hidden="true">
+      <svg class="blob blob-1" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <path d="M200,40 C295,18 385,90 378,200 C371,310 295,372 200,370 C105,368 22,300 18,200 C14,100 105,62 200,40Z" fill="#1a3a2a" opacity="0.9"/>
+      </svg>
+      <svg class="blob blob-2" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <path d="M150,15 C228,5 295,62 290,150 C285,238 215,285 150,282 C85,279 8,230 12,150 C16,70 72,25 150,15Z" fill="#2d5a3d" opacity="0.65"/>
+      </svg>
+      <svg class="blob blob-3" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M110,12 C168,2 218,48 215,110 C212,172 165,218 110,215 C55,212 4,168 8,110 C12,52 52,22 110,12Z" fill="#4ade80" opacity="0.1"/>
+      </svg>
+    </div>
+
+    <!-- Grain overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-label reveal">
+          <span>Car-free navigation</span>
+        </div>
+        <h1 class="hero-headline">
+          <span class="line reveal" data-delay="0.05">Walk the city</span>
+          <span class="line reveal" data-delay="0.15">differently.</span>
+        </h1>
+        <p class="hero-sub reveal" data-delay="0.28">Find the shadiest, safest route — wherever you walk.</p>
+        <a href="#get-it" class="hero-cta reveal" data-delay="0.38">Get Early Access →</a>
+        <div class="stats-bar reveal" data-delay="0.52">
+          <div class="stat-item">
+            <span class="stat-num">7</span>
+            <span class="stat-label">modes of transport</span>
+          </div>
+          <span class="stat-sep" aria-hidden="true">|</span>
+          <div class="stat-item">
+            <span class="stat-num">95%</span>
+            <span class="stat-label">accuracy</span>
+          </div>
+          <span class="stat-sep" aria-hidden="true">|</span>
+          <div class="stat-item">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">worldwide coverage</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-phone-wrap">
+          <div class="phone-frame">
+            <img src="screenshot-2.jpeg" alt="" loading="eager" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticker strip -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker">
+        <span class="ticker-text">Walk the shade · Find safe routes · Follow the light · Skip the heat · Walk the shade · Find safe routes · Follow the light · Skip the heat · </span>
+        <span class="ticker-text" aria-hidden="true">Walk the shade · Find safe routes · Follow the light · Skip the heat · Walk the shade · Find safe routes · Follow the light · Skip the heat · </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: WHAT MAKES IT DIFFERENT ===== -->
+  <section class="different" id="different">
+    <div class="grain-overlay grain-light" aria-hidden="true"></div>
+    <div class="different-inner">
+      <div class="different-text">
+        <h2 class="different-headline">
+          <span class="line reveal">Maps know streets.</span>
+          <span class="line reveal" data-delay="0.1">BrightMaps knows</span>
+          <span class="line reveal accent-line" data-delay="0.2">how the city feels.</span>
+        </h2>
+        <ol class="truths" role="list">
+          <li class="truth reveal" data-delay="0.05">
+            <span class="truth-num">01</span>
+            <span class="truth-body">The sun angle changes every minute. Your route should too.</span>
+          </li>
+          <li class="truth reveal" data-delay="0.15">
+            <span class="truth-num">02</span>
+            <span class="truth-body">Crime data overlaid so you always know what's ahead.</span>
+          </li>
+          <li class="truth reveal" data-delay="0.25">
+            <span class="truth-num">03</span>
+            <span class="truth-body">Protected bike lanes, bus lines, and your feet — one app.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="different-art" aria-hidden="true">
+        <!-- Sun rays + shade illustration -->
+        <svg class="sun-art" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sun -->
+          <circle cx="200" cy="115" r="40" fill="#c9622f" opacity="0.92"/>
+          <circle cx="200" cy="115" r="58" fill="#c9622f" opacity="0.12"/>
+          <!-- Sun rays — organic/slightly wobbly -->
+          <g stroke="#c9622f" stroke-linecap="round" opacity="0.55">
+            <line x1="200" y1="58" x2="197" y2="18" stroke-width="2.5"/>
+            <line x1="248" y1="73" x2="272" y2="45" stroke-width="2.5"/>
+            <line x1="262" y1="125" x2="304" y2="122" stroke-width="2.5"/>
+            <line x1="246" y1="175" x2="269" y2="206" stroke-width="2.5"/>
+            <line x1="200" y1="188" x2="199" y2="228" stroke-width="2.5"/>
+            <line x1="154" y1="175" x2="132" y2="207" stroke-width="2.5"/>
+            <line x1="138" y1="125" x2="96" y2="126" stroke-width="2.5"/>
+            <line x1="152" y1="73" x2="130" y2="46" stroke-width="2.5"/>
+          </g>
+          <!-- Streets -->
+          <rect x="72" y="258" width="256" height="18" fill="#e8dcc8" rx="3" opacity="0.8"/>
+          <rect x="72" y="308" width="256" height="14" fill="#e8dcc8" rx="3" opacity="0.8"/>
+          <rect x="126" y="258" width="14" height="64" fill="#e8dcc8" rx="2" opacity="0.8"/>
+          <rect x="258" y="258" width="12" height="64" fill="#e8dcc8" rx="2" opacity="0.8"/>
+          <!-- Building silhouettes -->
+          <rect x="78" y="204" width="36" height="58" fill="#0d2818" rx="3" opacity="0.72"/>
+          <rect x="152" y="214" width="44" height="48" fill="#0d2818" rx="3" opacity="0.72"/>
+          <rect x="268" y="198" width="48" height="64" fill="#0d2818" rx="3" opacity="0.72"/>
+          <!-- Shade blobs (warm amber) -->
+          <ellipse cx="96" cy="276" rx="32" ry="11" fill="#c9622f" opacity="0.22" transform="rotate(-4 96 276)"/>
+          <ellipse cx="174" cy="271" rx="30" ry="10" fill="#c9622f" opacity="0.18" transform="rotate(3 174 271)"/>
+          <ellipse cx="292" cy="278" rx="34" ry="11" fill="#c9622f" opacity="0.24" transform="rotate(-2 292 278)"/>
+          <!-- Walking person -->
+          <circle cx="218" cy="264" r="5" fill="#0d2818" opacity="0.8"/>
+          <line x1="218" y1="269" x2="218" y2="283" stroke="#0d2818" stroke-width="2" opacity="0.8"/>
+          <line x1="218" y1="275" x2="212" y2="281" stroke="#0d2818" stroke-width="1.5" opacity="0.8"/>
+          <line x1="218" y1="275" x2="224" y2="281" stroke="#0d2818" stroke-width="1.5" opacity="0.8"/>
+          <line x1="218" y1="283" x2="213" y2="294" stroke="#0d2818" stroke-width="1.5" opacity="0.8"/>
+          <line x1="218" y1="283" x2="223" y2="294" stroke="#0d2818" stroke-width="1.5" opacity="0.8"/>
+          <!-- Shade label -->
+          <rect x="130" y="340" width="140" height="30" rx="15" fill="#0d2818" opacity="0.1"/>
+          <text x="200" y="360" text-anchor="middle" fill="#c9622f" font-size="13" font-family="system-ui" font-weight="600" opacity="0.8">shade at 2:47pm</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: THE ROUTE LINE ===== -->
+  <section class="route-section" id="route">
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="route-art-wrap" aria-hidden="true">
+      <svg class="route-full-art" id="route-svg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <!-- Park blob left -->
+        <ellipse cx="110" cy="175" rx="92" ry="72" fill="#2d5a3d" opacity="0.85"/>
+        <ellipse cx="100" cy="170" rx="65" ry="50" fill="#4ade80" opacity="0.18"/>
+        <circle cx="80" cy="162" r="14" fill="#4ade80" opacity="0.35"/>
+        <circle cx="122" cy="152" r="11" fill="#4ade80" opacity="0.3"/>
+        <circle cx="145" cy="183" r="10" fill="#4ade80" opacity="0.28"/>
+        <circle cx="72" cy="190" r="9" fill="#4ade80" opacity="0.32"/>
+        <!-- Building cluster center -->
+        <rect x="438" y="75" width="62" height="145" fill="#2d5a3d" rx="4"/>
+        <rect x="508" y="95" width="52" height="125" fill="#1a3a2a" rx="4"/>
+        <rect x="412" y="90" width="42" height="130" fill="#2d5a3d" rx="4"/>
+        <rect x="368" y="108" width="36" height="112" fill="#1a3a2a" rx="4"/>
+        <!-- Transit stop right -->
+        <circle cx="900" cy="168" r="24" fill="#2d5a3d"/>
+        <circle cx="900" cy="168" r="15" fill="#1a3a2a"/>
+        <circle cx="900" cy="168" r="7" fill="#86efac"/>
+        <!-- Building cluster far right -->
+        <rect x="1048" y="68" width="58" height="152" fill="#2d5a3d" rx="4"/>
+        <rect x="1114" y="88" width="46" height="132" fill="#1a3a2a" rx="4"/>
+        <rect x="1028" y="98" width="36" height="122" fill="#2d5a3d" rx="4"/>
+        <!-- Glow under route -->
+        <path d="M0,195 C62,195 92,195 152,180 C212,165 244,155 294,150 C344,145 364,158 422,163 C480,168 512,188 562,198 C612,208 652,218 712,212 C772,206 812,186 862,172 C896,160 922,168 962,173 C1002,178 1042,190 1082,178 C1122,166 1162,155 1200,150"
+              stroke="#4ade80" stroke-width="18" fill="none" stroke-linecap="round" opacity="0.1"/>
+        <!-- The animated route line -->
+        <path id="route-path"
+              d="M0,195 C62,195 92,195 152,180 C212,165 244,155 294,150 C344,145 364,158 422,163 C480,168 512,188 562,198 C612,208 652,218 712,212 C772,206 812,186 862,172 C896,160 922,168 962,173 C1002,178 1042,190 1082,178 C1122,166 1162,155 1200,150"
+              stroke="#4ade80" stroke-width="5" fill="none"
+              stroke-linecap="round" stroke-linejoin="round"
+              class="route-animated-path"/>
+        <!-- Start dot -->
+        <circle cx="0" cy="195" r="9" fill="#4ade80"/>
+        <circle cx="0" cy="195" r="16" fill="#4ade80" opacity="0.22"/>
+        <!-- Floating labels -->
+        <g class="route-label" transform="translate(265,108)">
+          <rect x="-6" y="-22" width="102" height="30" rx="15" fill="#0d2818" opacity="0.88"/>
+          <text x="45" y="-2" text-anchor="middle" fill="#86efac" font-size="12" font-family="system-ui" font-weight="500">&#9728; In shade</text>
+        </g>
+        <g class="route-label" transform="translate(585,235)">
+          <rect x="-6" y="-22" width="142" height="30" rx="15" fill="#0d2818" opacity="0.88"/>
+          <text x="65" y="-2" text-anchor="middle" fill="#86efac" font-size="12" font-family="system-ui" font-weight="500">&#128737; Safe corridor</text>
+        </g>
+        <g class="route-label" transform="translate(848,118)">
+          <rect x="-6" y="-22" width="120" height="30" rx="15" fill="#0d2818" opacity="0.88"/>
+          <text x="54" y="-2" text-anchor="middle" fill="#86efac" font-size="12" font-family="system-ui" font-weight="500">&#128690; Bike lane</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="route-text reveal">
+      <p class="route-statement">Every route is a story.</p>
+      <p class="route-statement accent">BrightMaps writes yours.</p>
+    </div>
+  </section>
+
+  <!-- ===== PHONE GALLERY: SEE IT IN ACTION ===== -->
+  <section class="gallery-section" id="gallery">
+    <div class="gallery-inner">
+      <h2 class="gallery-headline reveal">See it in action.</h2>
+      <div class="phone-gallery">
+        <div class="phone-stage phone-left reveal">
+          <div class="phone-frame">
+            <img src="screenshot-1.jpeg" alt="Smart route planning" loading="lazy" />
+          </div>
+          <p class="phone-label">Smart route planning</p>
+        </div>
+        <div class="phone-stage phone-center reveal" data-delay="0.1">
+          <div class="phone-frame">
+            <img src="screenshot-3.jpeg" alt="Live map layers" loading="lazy" />
+          </div>
+          <p class="phone-label">Live map layers</p>
+        </div>
+        <div class="phone-stage phone-right reveal" data-delay="0.2">
+          <div class="phone-frame">
+            <img src="screenshot-5.jpeg" alt="Rich place details" loading="lazy" />
+          </div>
+          <p class="phone-label">Rich place details</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: MODE CARDS ===== -->
+  <section class="modes" id="modes">
+    <div class="modes-inner">
+      <h2 class="modes-headline reveal">Navigate the way you move.</h2>
+      <div class="mode-cards">
+
+        <article class="mode-card reveal">
+          <div class="mode-card-thumb">
+            <img src="screenshot-4.jpeg" alt="" loading="lazy" />
+          </div>
+          <div class="mode-card-art">
+            <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10,62 C28,56 42,40 58,34 C74,28 88,45 105,42 C118,40 134,35 152,30"
+                    stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="5 3.5"/>
+              <circle cx="10" cy="62" r="5" fill="#4ade80"/>
+              <circle cx="152" cy="30" r="5" fill="#c9622f"/>
+              <ellipse cx="62" cy="46" rx="22" ry="14" fill="#4ade80" opacity="0.18" transform="rotate(-10 62 46)"/>
+              <circle cx="88" cy="38" r="5" fill="#0d2818" opacity="0.7"/>
+              <line x1="88" y1="43" x2="88" y2="56" stroke="#0d2818" stroke-width="1.8" opacity="0.7"/>
+              <line x1="88" y1="50" x2="82" y2="57" stroke="#0d2818" stroke-width="1.5" opacity="0.7"/>
+              <line x1="88" y1="50" x2="94" y2="57" stroke="#0d2818" stroke-width="1.5" opacity="0.7"/>
+              <line x1="88" y1="56" x2="84" y2="65" stroke="#0d2818" stroke-width="1.5" opacity="0.7"/>
+              <line x1="88" y1="56" x2="92" y2="65" stroke="#0d2818" stroke-width="1.5" opacity="0.7"/>
+            </svg>
+          </div>
+          <h3 class="mode-name">Walk</h3>
+          <p class="mode-desc">Shadiest path. Every time.</p>
+        </article>
+
+        <article class="mode-card reveal" data-delay="0.1">
+          <div class="mode-card-thumb">
+            <img src="screenshot-6.jpeg" alt="" loading="lazy" />
+          </div>
+          <div class="mode-card-art">
+            <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10,52 C22,50 34,36 52,34 C70,32 76,47 94,45 C108,43 126,40 152,37"
+                    stroke="#10b981" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <line x1="34" y1="58" x2="34" y2="68" stroke="#10b981" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+              <line x1="72" y1="54" x2="72" y2="64" stroke="#10b981" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+              <line x1="110" y1="50" x2="110" y2="60" stroke="#10b981" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+              <circle cx="94" cy="38" r="6" fill="none" stroke="#10b981" stroke-width="1.8"/>
+              <circle cx="108" cy="38" r="6" fill="none" stroke="#10b981" stroke-width="1.8"/>
+              <path d="M98,32 L95,38 L106,38" stroke="#10b981" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="mode-name">Bike</h3>
+          <p class="mode-desc">Protected infrastructure, mapped.</p>
+        </article>
+
+        <article class="mode-card reveal" data-delay="0.05">
+          <div class="mode-card-thumb">
+            <img src="screenshot-7.jpeg" alt="" loading="lazy" />
+          </div>
+          <div class="mode-card-art">
+            <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6,50 C22,46 38,40 60,42 C76,44 88,54 112,52 C128,50 140,46 154,44"
+                    stroke="#c9622f" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="38" cy="42" r="3.5" fill="#c9622f" opacity="0.65"/>
+              <circle cx="66" cy="43" r="3.5" fill="#c9622f" opacity="0.65"/>
+              <circle cx="98" cy="53" r="3.5" fill="#c9622f" opacity="0.5"/>
+              <rect x="60" y="28" width="26" height="14" rx="4" fill="none" stroke="#c9622f" stroke-width="1.8"/>
+              <circle cx="65" cy="43" r="3.5" fill="none" stroke="#c9622f" stroke-width="1.5"/>
+              <circle cx="81" cy="43" r="3.5" fill="none" stroke="#c9622f" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="mode-name">Drive</h3>
+          <p class="mode-desc">Traffic. Tolls. The fastest way.</p>
+        </article>
+
+        <article class="mode-card reveal" data-delay="0.15">
+          <div class="mode-card-thumb">
+            <img src="screenshot-1.jpeg" alt="" loading="lazy" />
+          </div>
+          <div class="mode-card-art">
+            <svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6,54 L28,54 L40,36 L64,36 L76,54 L100,54 L112,36 L136,36"
+                    stroke="#87ceeb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="28" cy="54" r="6" fill="#0d2818" stroke="#87ceeb" stroke-width="2.5"/>
+              <circle cx="76" cy="54" r="6" fill="#0d2818" stroke="#87ceeb" stroke-width="2.5"/>
+              <circle cx="64" cy="36" r="6" fill="#0d2818" stroke="#87ceeb" stroke-width="2.5"/>
+              <circle cx="112" cy="36" r="6" fill="#0d2818" stroke="#87ceeb" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h3 class="mode-name">Transit</h3>
+          <p class="mode-desc">Your city's network, simplified.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: HUMAN QUOTE ===== -->
+  <section class="quote-section" id="quote">
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="quote-blob" aria-hidden="true"></div>
+    <div class="testimonials reveal">
+      <blockquote class="testimonial">
+        <div class="avatar" style="background: linear-gradient(135deg, #4ade80, #166534);">K</div>
+        <p class="testimonial-text">&ldquo;Finally an app that treats walking seriously.&rdquo;</p>
+        <footer class="testimonial-attr">— K.M., Atlanta</footer>
+      </blockquote>
+      <blockquote class="testimonial">
+        <div class="avatar" style="background: linear-gradient(135deg, #86efac, #2d5a3d);">T</div>
+        <p class="testimonial-text">&ldquo;The shade routing is genuinely life-changing in summer.&rdquo;</p>
+        <footer class="testimonial-attr">— T.L., Houston</footer>
+      </blockquote>
+      <blockquote class="testimonial">
+        <div class="avatar" style="background: linear-gradient(135deg, #4ade80, #0d2818);">D</div>
+        <p class="testimonial-text">&ldquo;Route cards are more detailed than Google Maps.&rdquo;</p>
+        <footer class="testimonial-attr">— D.O., Chicago</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: GET IT ===== -->
+  <section class="get-it" id="get-it">
+    <div class="get-it-inner">
+
+      <div class="logo-wrap reveal">
+        <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="16" fill="#0d2818" stroke="#4ade80" stroke-width="1.5"/>
+          <ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#4ade80" stroke-width="0.8" opacity="0.5"/>
+          <path d="M20 4 Q24 12 24 20 Q24 28 20 36 Q16 28 16 20 Q16 12 20 4" fill="none" stroke="#4ade80" stroke-width="0.8" opacity="0.5"/>
+          <line x1="4" y1="20" x2="36" y2="20" stroke="#4ade80" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="24" cy="16" r="5" fill="#4ade80"/>
+          <circle cx="24" cy="16" r="2" fill="#0d2818"/>
+          <path d="M24 21 L24 28" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-name">BrightMaps</span>
+      </div>
+
+      <h2 class="get-it-headline reveal">Available<br>for iOS.</h2>
+
+      <a href="#" class="appstore-btn reveal" aria-label="Download on the App Store">
+        <svg class="appstore-apple" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+        <div class="appstore-text">
+          <span class="appstore-small">Download on the</span>
+          <span class="appstore-big">App Store</span>
+        </div>
+      </a>
+
+      <p class="android-note reveal">Android coming soon.</p>
+
+      <form class="email-form reveal" id="email-form" novalidate>
+        <div class="email-field">
+          <input type="email" id="email-input" placeholder="your@email.com"
+                 autocomplete="email" aria-label="Email address" required/>
+          <button type="submit" id="email-submit">Be first to know →</button>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>© 2025 BrightMaps. Made for city walkers.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

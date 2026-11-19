@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSFaceIDUsageDescription</key>
+	<string>BrightMaps uses Face ID to unlock your saved Apple ID session.</string>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>app.brightmaps.navigation.background</string>
+		<string>app.brightmaps.weather.refresh</string>
+	</array>
+	<key>GMSApiKey</key>
+	<string>$(GOOGLE_MAPS_API_KEY)</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Fraunces-Italic-VariableFont_SOFT,WONK,opsz,wght.ttf</string>
+		<string>Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf</string>
+		<string>PlusJakartaSans-Italic-VariableFont_wght.ttf</string>
+		<string>PlusJakartaSans-VariableFont_wght.ttf</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>fetch</string>
+		<string>processing</string>
+	</array>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>BrightMaps Navigation Widget</string>
+			<key>UTTypeIdentifier</key>
+			<string>app.brightmaps.widget</string>
+		</dict>
+	</array>
+</dict>
+</plist>

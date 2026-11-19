@@ -1,0 +1,18 @@
+PODS:
+  - GoogleMaps (10.15.0):
+    - GoogleMaps/Maps (= 10.15.0)
+  - GoogleMaps/Maps (10.15.0)
+
+DEPENDENCIES:
+  - GoogleMaps (~> 10.15)
+
+SPEC REPOS:
+  trunk:
+    - GoogleMaps
+
+SPEC CHECKSUMS:
+  GoogleMaps: 306f6ea18af2dc9ef85d98b0d1b41bc7d506df5f
+
+PODFILE CHECKSUM: 89dc0cb8fbf1e2b0dfe861c4a610d8180326c829
+
+COCOAPODS: 1.16.2
