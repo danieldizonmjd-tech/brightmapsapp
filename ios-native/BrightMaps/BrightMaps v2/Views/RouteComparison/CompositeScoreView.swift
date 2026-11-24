@@ -1,8 +1,6 @@
 import SwiftUI
 
-// MARK: - CompositeScoreView
-/// Canvas-drawn circular gauge showing 5 weighted comfort layers.
-/// Segments: Shade (30%) · AQI (20%) · Weather (15%) · Safety (25%) · Elevation (10%)
+/// Shows how each route comfort score contributes to the overall rating.
 struct CompositeScoreView: View {
 
     struct LayerScore {
@@ -18,7 +16,6 @@ struct CompositeScoreView: View {
 
     let layers: [LayerScore]
 
-    // Computed composite 0–1
     private var composite: Float {
         layers.reduce(0) { $0 + $1.weighted }
     }
@@ -49,9 +46,10 @@ struct CompositeScoreView: View {
             legendGrid
         }
         .onAppear {
-            for (i, _) in layers.enumerated() {
-                withAnimation(BrightMapsTheme.Anim.reveal.delay(Double(i) * BrightMapsTheme.Anim.staggerStep)) {
-                    animatedLayers[i] = layers[i].score
+            for index in layers.indices {
+                let delay = Double(index) * BrightMapsTheme.Anim.staggerStep
+                withAnimation(BrightMapsTheme.Anim.reveal.delay(delay)) {
+                    animatedLayers[index] = layers[index].score
                 }
             }
             withAnimation(BrightMapsTheme.Anim.reveal.delay(0.15)) {
@@ -64,48 +62,48 @@ struct CompositeScoreView: View {
 
     private var gaugeView: some View {
         ZStack {
-            // Arc segments
-            Canvas { ctx, size in
+            Canvas { context, size in
                 let center = CGPoint(x: size.width / 2, y: size.height / 2)
                 let radius = min(size.width, size.height) / 2 - 12
-                let lineWidth: CGFloat = 14
+                let stroke = StrokeStyle(lineWidth: 14, lineCap: .round)
                 var startAngle: Double = -90
 
-                for (i, layer) in layers.enumerated() {
-                    let sweep = Double(layer.weight) * 330.0   // 330° total, 30° gap
-                    let endAngle = startAngle + sweep - 2      // 2° gap between segments
-                    let anim = Double(i < animatedLayers.count ? animatedLayers[i] : 0)
+                for (index, layer) in layers.enumerated() {
+                    let sweep = Double(layer.weight) * 330
+                    let endAngle = startAngle + sweep - 2  // Leave a gap between layers.
 
-                    // Track
-                    var trackPath = Path()
-                    trackPath.addArc(
-                        center: center, radius: radius,
-                        startAngle: .degrees(startAngle),
-                        endAngle: .degrees(startAngle + sweep - 2),
-                        clockwise: false
-                    )
-                    ctx.stroke(trackPath, with: .color(.gray.opacity(0.12)),
-                               style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-
-                    // Filled portion
-                    let filledSweep = (endAngle - startAngle) * anim
-                    if filledSweep > 0 {
-                        var fillPath = Path()
-                        fillPath.addArc(
-                            center: center, radius: radius,
+                    func arc(endingAt angle: Double) -> Path {
+                        var path = Path()
+                        path.addArc(
+                            center: center,
+                            radius: radius,
                             startAngle: .degrees(startAngle),
-                            endAngle: .degrees(startAngle + filledSweep),
+                            endAngle: .degrees(angle),
                             clockwise: false
                         )
-                        ctx.stroke(fillPath, with: .color(layer.available ? layer.color : .gray.opacity(0.3)),
-                                   style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                        return path
+                    }
+
+                    context.stroke(
+                        arc(endingAt: endAngle),
+                        with: .color(.gray.opacity(0.12)),
+                        style: stroke
+                    )
+
+                    let fillSweep = (endAngle - startAngle) * Double(animatedScore(at: index))
+                    if fillSweep > 0 {
+                        let color = layer.available ? layer.color : .gray.opacity(0.3)
+                        context.stroke(
+                            arc(endingAt: startAngle + fillSweep),
+                            with: .color(color),
+                            style: stroke
+                        )
                     }
 
                     startAngle += sweep
                 }
             }
 
-            // Center content
             VStack(spacing: 2) {
                 Text("\(Int((composite * 100).rounded()))")
                     .font(.system(size: 36, weight: .bold, design: .rounded))
@@ -122,12 +120,14 @@ struct CompositeScoreView: View {
         .frame(width: 180, height: 180)
     }
 
-    // MARK: - Legend
+    private func animatedScore(at index: Int) -> Float {
+        animatedLayers.indices.contains(index) ? animatedLayers[index] : 0
+    }
 
     private var legendGrid: some View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
             ForEach(Array(layers.enumerated()), id: \.offset) { i, layer in
-                LegendRow(layer: layer, animatedScore: i < animatedLayers.count ? animatedLayers[i] : 0)
+                LegendRow(layer: layer, animatedScore: animatedScore(at: i))
                     .opacity(appeared ? 1 : 0)
                     .offset(y: appeared ? 0 : 8)
                     .animation(BrightMapsTheme.Anim.reveal.delay(Double(i) * BrightMapsTheme.Anim.staggerStep + 0.2), value: appeared)

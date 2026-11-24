@@ -215,16 +215,12 @@ struct RouteOptionCard: View {
     private let shadeAPIClient = ShadeAPIClient()
 
     private var accentColor: Color { route.type.modeAccentColor(for: travelMode) }
-    /// The narrative text below the bar is generated server-side from
-    /// shadeSummary's own percentage — if the bar showed a different number
-    /// (route.shadeScore's raw avg_shade_percent, or a separately re-sampled
-    /// live-preview average), the two could legitimately disagree by a point
-    /// or two even with identical rounding, since they're not always the same
-    /// underlying computation. Preferring shadeSummary here keeps the number
-    /// and the sentence describing it in sync.
+    /// Use the summary percentage when available so the bar and narrative agree.
     private var displayShadeScore: Double {
-        if route.shadeSummary?.hasData == true, let summaryPct = route.shadeSummary?.shadePercentage {
-            return Double(summaryPct)
+        if let summary = route.shadeSummary,
+           summary.hasData,
+           let percentage = summary.shadePercentage {
+            return Double(percentage)
         }
         return previewShadePercent ?? route.shadeScore
     }
@@ -250,12 +246,18 @@ struct RouteOptionCard: View {
 
     private var cardAccessibilityLabel: String {
         let canShowShade = FeatureGate.isEnabled(.shadeRouting)
-        let via = route.prominentViaNames.first ?? route.displayName(for: travelMode, allowShadeFeatures: canShowShade)
-        // Match the visible ShadeCoverageBar number exactly (same source, same
-        // rounding) so VoiceOver never reads a different percentage than what's
-        // on screen.
-        let shade = canShowShade && route.shouldShowShadeFeatures ? "\(Int(displayShadeScore.rounded()))% shaded. " : ""
-        return "Route \(index + 1): \(route.durationMinutes.formattedDuration). \(shade)\(String(format: "%.1f miles", route.distanceMiles)) via \(via)"
+        let via = route.prominentViaNames.first
+            ?? route.displayName(for: travelMode, allowShadeFeatures: canShowShade)
+        let duration = route.durationMinutes.formattedDuration
+        let distance = String(format: "%.1f miles", route.distanceMiles)
+        let routeDetails = "Route \(index + 1): \(duration). "
+
+        // Use the same shade percentage and rounding as the visible bar.
+        if canShowShade && route.shouldShowShadeFeatures {
+            let shadePercent = Int(displayShadeScore.rounded())
+            return "\(routeDetails)\(shadePercent)% shaded. \(distance) via \(via)"
+        }
+        return "\(routeDetails)\(distance) via \(via)"
     }
 
     var body: some View {

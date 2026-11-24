@@ -1,11 +1,11 @@
 import Foundation
 
 extension Int {
-    /// Formats a duration in minutes as "X min" (< 60) or "X hr Y min" (≥ 60).
+    /// Formats a duration stored in minutes.
     var formattedDuration: String {
         if self < 60 { return "\(self) min" }
-        let h = self / 60
-        let m = self % 60
-        return m == 0 ? "\(h) hr" : "\(h) hr \(m) min"
+        let hours = self / 60
+        let minutes = self % 60
+        return minutes == 0 ? "\(hours) hr" : "\(hours) hr \(minutes) min"
     }
 }
