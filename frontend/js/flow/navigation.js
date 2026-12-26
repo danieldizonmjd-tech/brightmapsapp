@@ -12,7 +12,6 @@ import { state, el } from "./state.js";
 import { toast, setHud } from "./ui.js";
 import { announce, cancelSpeech } from "./voice.js";
 
-// ── Constants ──────────────────────────────────────────────────────
 
 const OFF_ROUTE_THRESHOLD_M = 45;
 const OFF_ROUTE_REROUTE_TICKS = 3;
@@ -23,7 +22,6 @@ const NAV_ZOOM = 19;
 const NAV_TILT = 45;
 const CALORIES_PER_KM_WALK = 50; // ~50 kcal/km for 70kg person walking
 
-// ── Maneuver → Icon mapping ────────────────────────────────────────
 
 const MANEUVER_ICONS = {
   "depart":             "navigation",
@@ -52,7 +50,6 @@ function maneuverIcon(maneuver) {
   return "arrow-up";
 }
 
-// ── Step Generation ────────────────────────────────────────────────
 
 function generateSteps(route) {
   const poly = route.polyline;
@@ -150,7 +147,6 @@ function generateSteps(route) {
   return steps;
 }
 
-// ── Geo Helpers ────────────────────────────────────────────────────
 
 function haversineM(lat1, lng1, lat2, lng2) {
   const R = 6371000;
@@ -184,7 +180,6 @@ function formatDuration(minutes) {
   return m > 0 ? `${h}h ${m}m` : `${h}h`;
 }
 
-// ── Navigation Lifecycle ───────────────────────────────────────────
 
 export function startNavigation() {
   if (!navigator.geolocation) {
@@ -324,7 +319,6 @@ export function stopNavigation() {
   toast("Navigation ended", "info", 2000);
 }
 
-// ── GPS Position Handler ───────────────────────────────────────────
 
 function onPositionUpdate(pos) {
   const nav = state.nav;
@@ -439,7 +433,6 @@ function onPositionUpdate(pos) {
   nav.currentStepIdx = nextStepIdx;
 }
 
-// ── Voice Announcement Logic ───────────────────────────────────────
 
 function maybeAnnounce(step, distToStep, stepIdx) {
   if (!step || step.instruction === "Arrive at your destination") return;
@@ -461,7 +454,6 @@ function maybeAnnounce(step, distToStep, stepIdx) {
   toast(msg, "info", 3000);
 }
 
-// ── UI Updates ─────────────────────────────────────────────────────
 
 function updateNavUI(activeStep, followingStep, distToDest, etaMin, progress) {
   if (!el.navOverlay) return;
@@ -502,7 +494,6 @@ function updateNavUI(activeStep, followingStep, distToDest, etaMin, progress) {
   }
 }
 
-// ── Rerouting ──────────────────────────────────────────────────────
 
 async function rerouteDuringNav(lat, lng) {
   try {

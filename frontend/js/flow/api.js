@@ -35,7 +35,6 @@ export async function loadConfig() {
     const res = await fetch(apiUrl("/api/config"));
     const data = await safeJson(res);
     state.config = data;
-    // Store Google Maps API key in runtime config for the loader
     if (data.googleMapsApiKey && window.BRIGHTMAPS_RUNTIME) {
       window.BRIGHTMAPS_RUNTIME.googleMapsApiKey = data.googleMapsApiKey;
     }

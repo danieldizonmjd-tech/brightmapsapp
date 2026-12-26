@@ -93,7 +93,6 @@ async function waitForMobileLocationSetup(permissionState, hasStoredPos) {
 async function init() {
   initDomRefs();
 
-  // ── Testing bypass: auto-inject dev token so routing never returns 401 ──
   // Remove this line (and the setToken import) before production auth launch.
   setToken("dev-bypass");
 

@@ -6,7 +6,6 @@ import { setStart, setEnd } from "./maps.js";
 import { findRoutes } from "./routing.js";
 import { continueAsGuest, openAuthModal, signOut } from "./auth.js";
 
-// ── Severity colour helpers ───────────────────────────────────────
 
 const SEVERITY_COLORS = { high: "#e53e3e", medium: "#ed8936", low: "#ecc94b" };
 const CATEGORIES = ["unsafe_area", "poor_lighting", "blocked_path", "harassment", "construction", "other"];

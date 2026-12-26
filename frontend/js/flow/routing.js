@@ -5,7 +5,6 @@ import { toast, setHud, setLoading } from "./ui.js";
 import { startNavigation } from "./navigation.js";
 import { hapticSelection, hapticSuccess } from "./haptics.js";
 
-// ── Route response cache ─────────────────────────────────────────
 const _routeCache = new Map();
 const _CACHE_MAX = 12;
 const _CACHE_TTL_MS = 90_000;
@@ -73,7 +72,6 @@ export function clearRoutesUiAndMap() {
   el.cards.innerHTML = "";
 }
 
-// ── Human-language helpers ────────────────────────────────────────
 
 function safetyLabel(pct) {
   if (pct < 40) return { text: "Low safety", color: "#ef4444" };
@@ -107,7 +105,6 @@ function routeSummary(shade, safety, effort) {
   return `A ${sentence}, ${parts[1]} route ${parts[2]}.`;
 }
 
-// ── Route card scene SVGs (one per route type) ────────────────────
 const _SCENES = {
   fastest: `<svg class="wm-card-scene" viewBox="0 0 280 48" fill="none"><path d="M0 48 C70 34 140 30 280 40 L280 48Z" fill="rgba(255,255,255,0.05)"/><line x1="18" y1="43" x2="42" y2="42.5" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-linecap="round"/><line x1="62" y1="41.5" x2="86" y2="41" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-linecap="round"/><line x1="106" y1="40.5" x2="130" y2="40" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-linecap="round"/><line x1="150" y1="39.5" x2="174" y2="39" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-linecap="round"/><line x1="194" y1="39" x2="218" y2="38.5" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-linecap="round"/><line x1="238" y1="38.5" x2="262" y2="38" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-linecap="round"/></svg>`,
   safest: `<svg class="wm-card-scene" viewBox="0 0 280 48" fill="none"><path d="M8 48 L8 30 L2 33 L8 19 L14 33 L8 30Z" fill="rgba(16,185,129,0.45)"/><path d="M36 48 L36 26 L28 30 L36 14 L44 30 L36 26Z" fill="rgba(16,185,129,0.4)"/><path d="M66 48 L66 30 L60 33 L66 20 L72 33 L66 30Z" fill="rgba(16,185,129,0.35)"/><path d="M98 48 L98 24 L90 28 L98 10 L106 28 L98 24Z" fill="rgba(16,185,129,0.45)"/><path d="M130 48 L130 30 L124 33 L130 20 L136 33 L130 30Z" fill="rgba(16,185,129,0.38)"/><path d="M162 48 L162 26 L154 30 L162 13 L170 30 L162 26Z" fill="rgba(16,185,129,0.42)"/><path d="M194 48 L194 30 L188 33 L194 20 L200 33 L194 30Z" fill="rgba(16,185,129,0.35)"/><path d="M228 48 L228 24 L220 28 L228 10 L236 28 L228 24Z" fill="rgba(16,185,129,0.45)"/><path d="M260 48 L260 30 L254 33 L260 20 L266 33 L260 30Z" fill="rgba(16,185,129,0.38)"/></svg>`,

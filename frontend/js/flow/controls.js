@@ -30,7 +30,6 @@ export function autoRoute() {
   }
 }
 
-// ── Multi-select mode handling ────────────────────────────────────
 
 function toggleMode(mode) {
   hapticLight();
@@ -64,7 +63,6 @@ function toggleMode(mode) {
   else autoRoute();
 }
 
-// ── Stops management ──────────────────────────────────────────────
 
 function addStopField() {
   if (!el.stopsContainer) return;
@@ -176,7 +174,6 @@ function renumberStops() {
   });
 }
 
-// ── Drag-to-dismiss for bottom sheets ────────────────────────────
 
 function attachSheetDrag(sheetEl, onClose) {
   if (!sheetEl) return;
@@ -217,7 +214,6 @@ function attachSheetDrag(sheetEl, onClose) {
   });
 }
 
-// ── Main wire function ────────────────────────────────────────────
 
 export function wireControls() {
   // Go button kept for backward compat but hidden — wire it just in case
@@ -390,7 +386,6 @@ export function wireControls() {
   // Add stop button
   el.addStop?.addEventListener("click", () => addStopField());
 
-  // ── Route editor panel (Apple Maps "Edit Route") ─────────────
   const openRouteEditor = () => {
     if (el.routeEditor) {
       el.routeEditor.hidden = false;
@@ -456,7 +451,6 @@ export function wireControls() {
     cards.scrollBy({ left: cardW, behavior: "smooth" });
   });
 
-  // ── Social / Safety (Sprint 5) ───────────────────────────────────
 
   // Safety reporting
   el.reportBtn?.addEventListener("click", () => openReportModal());

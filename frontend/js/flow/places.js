@@ -5,7 +5,6 @@ import { escapeHtml } from "./lib.js";
 const NOMINATIM_SEARCH = "https://nominatim.openstreetmap.org/search";
 const NOMINATIM_HEADERS = { "User-Agent": "BrightMaps/1.0", Accept: "application/json" };
 
-// ── Recent searches (stored in localStorage) ────────────────────
 const RECENTS_KEY = "wm_recents";
 const MAX_RECENTS = 5;
 

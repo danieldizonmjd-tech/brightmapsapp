@@ -3,7 +3,6 @@ import { apiUrl } from "./api.js";
 import { clamp, escapeHtml, prefersReducedMotion } from "./lib.js";
 import { toast } from "./ui.js";
 
-// ── Google Maps loader ─────────────────────────────────────────────
 
 let googleLoadPromise = null;
 
@@ -18,7 +17,7 @@ export function loadGoogleMaps() {
 
   if (!apiKey) {
     return Promise.reject(
-      new Error("Google Maps API key is not configured. Set GOOGLE_MAPS_API_KEY in .env and restart the backend."),
+      new Error("Google Maps browser key is not configured."),
     );
   }
 
@@ -27,12 +26,16 @@ export function loadGoogleMaps() {
     window[callbackName] = () => {
       delete window[callbackName];
       if (window.google?.maps) resolve();
-      else reject(new Error("Google Maps loaded but google.maps is undefined."));
+      else {
+        googleLoadPromise = null;
+        reject(new Error("Google Maps loaded but google.maps is undefined."));
+      }
     };
     const script = document.createElement("script");
     script.async = true;
     script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places,geometry,marker&callback=${callbackName}&v=weekly`;
     script.onerror = () => {
+      delete window[callbackName];
       googleLoadPromise = null;
       reject(new Error("Google Maps JS API failed to load."));
     };
@@ -42,18 +45,16 @@ export function loadGoogleMaps() {
   return googleLoadPromise;
 }
 
-// ── Map type helpers ───────────────────────────────────────────────
 
 function currentMapTypeId() {
   switch (state.mapType) {
-    case "satellite": return "hybrid";
-    case "terrain":   return "terrain";
+    case "satellite":
     case "hybrid":    return "hybrid";
+    case "terrain":   return "terrain";
     default:          return "roadmap";
   }
 }
 
-// ── Markers ────────────────────────────────────────────────────────
 
 function createMarkerEl(label, isEnd) {
   const div = document.createElement("div");
@@ -85,7 +86,6 @@ export function setEnd(lat, lng) {
   if (el.go) el.go.disabled = !(state.start && state.end);
 }
 
-// ── Ripple effect ──────────────────────────────────────────────────
 
 function spawnRipple(latLng) {
   if (!state.map || !latLng) return;
@@ -103,7 +103,6 @@ function spawnRipple(latLng) {
   window.setTimeout(() => { m.map = null; }, 700);
 }
 
-// ── Helpers ────────────────────────────────────────────────────────
 
 function bboxSafe(maxDelta = 0.3) {
   if (!state.map) return false;
@@ -128,7 +127,6 @@ function queue(fn, key) {
   state[key] = window.setTimeout(fn, 240);
 }
 
-// ── Layer cleanup ──────────────────────────────────────────────────
 
 export function clearLayersIfOff() {
   if (!state.layer.shadows && state.shadowLayer) {
@@ -148,7 +146,6 @@ export function clearLayersIfOff() {
   }
 }
 
-// ── Style switching ────────────────────────────────────────────────
 
 export function setMapType(typeId) {
   if (!state.map) return;
@@ -196,10 +193,9 @@ export function toggleGoogleLayer(layerName, on) {
   }
 }
 
-// ── POI click → Google Places details ──────────────────────────────
 
 export function handlePoiClick(placeId, latLng) {
-  if (!latLng && !placeId) return;
+  if (!latLng) return;
   const lat = typeof latLng.lat === "function" ? latLng.lat() : latLng.lat;
   const lng = typeof latLng.lng === "function" ? latLng.lng() : latLng.lng;
 
@@ -451,7 +447,6 @@ export function closePoiPanel() {
   state.poiOpen = false;
 }
 
-// ── initMap ────────────────────────────────────────────────────────
 
 export function initMap() {
   state.map = new google.maps.Map(el.map, {
@@ -532,7 +527,6 @@ export function initMap() {
   if (poiClose) poiClose.addEventListener("click", closePoiPanel);
 }
 
-// ── Shadow overlay ─────────────────────────────────────────────────
 
 async function loadShadowOverlay() {
   if (!state.layer.shadows) return;
@@ -581,7 +575,6 @@ function drawShadow(geo) {
   state.shadowLayer = polys;
 }
 
-// ── Crime overlay ──────────────────────────────────────────────────
 
 async function loadCrimeOverlay() {
   if (!state.layer.crime) return;
@@ -634,7 +627,6 @@ function drawCrimeHeat(data) {
   state.crimeCells = circles;
 }
 
-// ── Bike infra overlay ─────────────────────────────────────────────
 
 async function loadBikeOverlay() {
   if (!state.layer.bike) return;
