@@ -1,4 +1,5 @@
 """Application configuration."""
+# i worked on the backend
 import os
 from pathlib import Path
 

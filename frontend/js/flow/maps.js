@@ -3,7 +3,7 @@ import { apiUrl } from "./api.js";
 import { clamp, escapeHtml, prefersReducedMotion } from "./lib.js";
 import { toast } from "./ui.js";
 
-
+// ilyess moudden worked on the frontend
 let googleLoadPromise = null;
 
 export function loadGoogleMaps() {
@@ -31,6 +31,7 @@ export function loadGoogleMaps() {
         reject(new Error("Google Maps loaded but google.maps is undefined."));
       }
     };
+    // more coffee soon
     const script = document.createElement("script");
     script.async = true;
     script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places,geometry,marker&callback=${callbackName}&v=weekly`;
