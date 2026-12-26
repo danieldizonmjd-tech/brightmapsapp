@@ -13,12 +13,7 @@ from pydantic import BaseModel
 
 from ..comfort_alerts import alert_engine
 from ..deps import EffectiveTier, get_effective_tier, limiter
-from ..nav_models import (
-    NavSession,
-    NavUpdate,
-    PositionUpdate,
-    StartNavRequest,
-)
+from ..nav_models import (NavSession, NavUpdate, PositionUpdate, StartNavRequest)
 from ..nav_session_manager import nav_manager
 from ..reroute_engine import reroute_engine
 from ..redis_store import async_get_json, async_set_json

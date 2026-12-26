@@ -9,19 +9,7 @@ from backend.config.cities import city_for_coordinate
 from backend.google_environment import fetch_google_air_quality, fetch_google_current_weather
 from backend.nav_models import NavSession
 from backend.pollen_service import get_pollen_forecast
-from backend.services.label_generators import (
-    aqi_label,
-    aqi_severity,
-    build_condition_summary,
-    format_distance,
-    format_eta,
-    generate_aqi_explanation,
-    generate_heat_explanation,
-    generate_pollen_explanation,
-    heat_severity,
-    pollen_label,
-    pollen_severity,
-)
+from backend.services.label_generators import (aqi_label, aqi_severity, build_condition_summary, format_distance, format_eta, generate_aqi_explanation, generate_heat_explanation, generate_pollen_explanation, heat_severity, pollen_label, pollen_severity)
 
 logger = logging.getLogger("brightmaps.nav_activity")
 

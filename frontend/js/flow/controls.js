@@ -9,12 +9,7 @@ import { getBestUserPosition } from "./geo.js";
 import { startNavigation, stopNavigation } from "./navigation.js";
 import { toggleMute } from "./voice.js";
 import { renderWeatherPanel, closeWeatherPanel } from "./weather.js";
-import {
-  openReportModal, submitReport, loadNearbyIncidents,
-  startWalkSession, triggerSOS, triggerFakeCall, stopWalkSession,
-  showCollectionsPanel, closeCollectionsPanel,
-  openRateModal,
-} from "./social.js";
+import { openReportModal, submitReport, loadNearbyIncidents, startWalkSession, triggerSOS, triggerFakeCall, stopWalkSession, showCollectionsPanel, closeCollectionsPanel, openRateModal } from "./social.js";
 
 function updateGoEnabled() {
   if (el.go) el.go.disabled = !(state.start && state.end);

@@ -24,11 +24,7 @@ from typing import Any
 from backend.config.cities import CityConfig, city_for_polyline
 from backend.redis_store import get_async_redis
 from backend.shade.nlcd_national import sample_canopy_along_route_isolated
-from backend.shade.pipeline import (
-    Coordinate,
-    compute_route_shade,
-    segment_length_meters,
-)
+from backend.shade.pipeline import (Coordinate, compute_route_shade, segment_length_meters)
 from backend.shade.solar import compute_solar_position
 
 log = logging.getLogger("brightmaps.route_shade")

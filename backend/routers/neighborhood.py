@@ -4,15 +4,7 @@ import logging
 from fastapi import APIRouter, HTTPException, Request
 
 from backend.deps import limiter
-from backend.neighborhood import (
-    compute_neighborhood_vibe,
-    fetch_census_by_zcta,
-    fetch_local_vibe_snapshot,
-    fetch_local_vibe_spots,
-    fetch_poi_density,
-    fetch_walkscore,
-    get_zcta_for_coords,
-)
+from backend.neighborhood import (compute_neighborhood_vibe, fetch_census_by_zcta, fetch_local_vibe_snapshot, fetch_local_vibe_spots, fetch_poi_density, fetch_walkscore, get_zcta_for_coords)
 
 router = APIRouter()
 logger = logging.getLogger("brightmaps.neighborhood_router")

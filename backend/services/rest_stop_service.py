@@ -19,19 +19,7 @@ from backend.http_clients import get_google_places_client, get_google_routes_cli
 from backend.models.rest_stop import LatLng, RestStop, RestStopCandidate, RestStopRequest, RestStopRouteResponse
 from backend.redis_store import async_get_json, async_set_json
 from backend.spatial_queries import fetch_pois_near_point_postgis, should_use_postgis_for_point
-from backend.services.rest_stop_text import (
-    accessibility_label,
-    added_time_label,
-    distance_label,
-    duration_label,
-    fee_label,
-    no_stop_label,
-    opening_hours_label,
-    osm_opening_hours_label,
-    place_type_label,
-    target_elapsed_label,
-    walking_detour_label,
-)
+from backend.services.rest_stop_text import (accessibility_label, added_time_label, distance_label, duration_label, fee_label, no_stop_label, opening_hours_label, osm_opening_hours_label, place_type_label, target_elapsed_label, walking_detour_label)
 
 logger = logging.getLogger("brightmaps.rest_stop_service")
 

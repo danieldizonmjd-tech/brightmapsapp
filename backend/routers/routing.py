@@ -44,18 +44,10 @@ from backend.redis_store import async_get_json, async_set_json
 from backend.config.cities import city_for_polyline
 from backend.services.classification_engine import classify_route_fields, default_route_classification_fields
 from backend.services.comfort_profile_service import build_route_comfort, get_user_weights
-from backend.spatial_queries import (
-    fetch_crossings_corridor_postgis,
-    fetch_osm_ways_corridor_postgis,
-    should_use_postgis_for_polylines,
-)
+from backend.spatial_queries import (fetch_crossings_corridor_postgis, fetch_osm_ways_corridor_postgis, should_use_postgis_for_polylines)
 from backend.pqs.corridor import CorridorResult, CROSSING_MATCH_GATE_M, evaluate_polyline_with_crossings
 from backend.pqs.crossings import crossing_severity_cap
-from backend.pqs.contract import (
-    build_path_quality_payload,
-    should_replace_path_quality,
-    unavailable_path_quality_payload,
-)
+from backend.pqs.contract import (build_path_quality_payload, should_replace_path_quality, unavailable_path_quality_payload)
 from backend.pqs.incline import incline_modifier
 from backend.pqs.lts import dominant_cycleway as _dominant_cycleway
 from backend.pqs.scoring import aggregate_route_pqs

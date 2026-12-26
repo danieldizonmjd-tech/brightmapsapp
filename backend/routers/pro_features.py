@@ -9,12 +9,7 @@ from pydantic import BaseModel, Field
 
 from backend.api_tracker import APIProvider, track
 from backend.deps import EffectiveTier, ShadedRouteRequest, get_effective_tier, rate_limited
-from backend.infrastructure_service import (
-    get_amenities_layer,
-    get_bike_infrastructure,
-    get_comfort_infrastructure,
-    get_pedestrian_infrastructure,
-)
+from backend.infrastructure_service import (get_amenities_layer, get_bike_infrastructure, get_comfort_infrastructure, get_pedestrian_infrastructure)
 from backend.pollen_service import get_pollen_forecast
 from backend.routers.routing import get_shaded_routes
 from backend.transit import fetch_transit_nearby, get_transit_route

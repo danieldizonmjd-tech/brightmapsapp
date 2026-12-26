@@ -23,10 +23,7 @@ import asyncio
 
 from sqlalchemy import text
 
-from backend.data.ingest.ingest_spatial import (
-    BUILDING_TYPE_HEIGHT_ESTIMATES_M,
-    DEFAULT_BUILDING_HEIGHT_M,
-)
+from backend.data.ingest.ingest_spatial import (BUILDING_TYPE_HEIGHT_ESTIMATES_M, DEFAULT_BUILDING_HEIGHT_M)
 from backend.db import AsyncSessionLocal
 
 OLD_FLAT_DEFAULT_HEIGHT_M = 4.0

@@ -19,13 +19,7 @@ logger = logging.getLogger("brightmaps.shade_scorer")
 
 from backend.routing import sample_points_along_route
 from backend.config import SHADOW_SAMPLE_INTERVAL
-from backend.shadow import (
-    ShadowGeometryEngine,
-    RouteShadeResult,
-    SegmentShadeResult,
-    ShadeSource,
-    get_hourly_shade_forecast,
-)
+from backend.shadow import (ShadowGeometryEngine, RouteShadeResult, SegmentShadeResult, ShadeSource, get_hourly_shade_forecast)
 from backend.solar import SolarPositionCalculator
 
 

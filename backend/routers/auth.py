@@ -11,35 +11,10 @@ import jwt
 
 logger = logging.getLogger("brightmaps.auth")
 
-from backend.deps import (
-    limiter,
-    AuthRequest,
-    AppleAuthRequest,
-    BillingPayRequest,
-    FirebaseExchangeRequest,
-    UserStateRequest,
-    create_access_token,
-    require_user,
-)
-from backend.accounts import (
-    create_session,
-    create_refresh_token,
-    delete_account,
-    revoke_session,
-    revoke_refresh_tokens_for_user,
-    get_user_by_refresh_token,
-    get_access_status,
-    record_one_time_payment,
-    record_pro_entitlement,
-    save_user_state,
-    upsert_provider_identity,
-)
+from backend.deps import (limiter, AuthRequest, AppleAuthRequest, BillingPayRequest, FirebaseExchangeRequest, UserStateRequest, create_access_token, require_user)
+from backend.accounts import (create_session, create_refresh_token, delete_account, revoke_session, revoke_refresh_tokens_for_user, get_user_by_refresh_token, get_access_status, record_one_time_payment, record_pro_entitlement, save_user_state, upsert_provider_identity)
 from backend.apple_auth import verify_apple_id_token
-from backend.apple_iap import (
-    apply_apple_server_notification,
-    decode_apple_server_notification,
-    verify_storekit_transaction,
-)
+from backend.apple_iap import (apply_apple_server_notification, decode_apple_server_notification, verify_storekit_transaction)
 
 router = APIRouter()
 

@@ -14,11 +14,7 @@ from backend.config import OVERPASS_URL
 from backend.spatial_queries import count_pois_postgis, should_use_postgis_for_point
 from backend.places_service import fetch_places_nearby
 from backend.safety import fetch_crime_incidents
-from backend.transit import (
-    fetch_marta_train_arrivals,
-    fetch_transit_nearby,
-    marta_realtime_configured,
-)
+from backend.transit import (fetch_marta_train_arrivals, fetch_transit_nearby, marta_realtime_configured)
 from backend.redis_store import RedisBackedTTLCache
 
 logger = logging.getLogger("brightmaps.neighborhood")

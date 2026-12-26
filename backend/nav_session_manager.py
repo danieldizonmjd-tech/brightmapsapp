@@ -11,14 +11,7 @@ from typing import Any, Dict, Optional, Set
 from fastapi import WebSocket
 
 from .comfort_alerts import alert_engine
-from .nav_models import (
-    LatLng,
-    NavSession,
-    NavUpdate,
-    PositionUpdate,
-    SegmentScore,
-    StartNavRequest,
-)
+from .nav_models import (LatLng, NavSession, NavUpdate, PositionUpdate, SegmentScore, StartNavRequest)
 
 logger = logging.getLogger("brightmaps.nav")
 

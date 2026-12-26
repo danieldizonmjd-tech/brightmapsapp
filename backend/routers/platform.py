@@ -11,12 +11,7 @@ from typing import Optional
 from fastapi import APIRouter, Query, Request
 from pydantic import BaseModel, Field
 
-from backend.approved_cities import (
-    audit_city,
-    build_pipeline_manifest,
-    certification_for_point,
-    list_approved_city_profiles,
-)
+from backend.approved_cities import (audit_city, build_pipeline_manifest, certification_for_point, list_approved_city_profiles)
 from backend.city_coverage import coverage_profile_for_point, list_supported_cities, nearest_supported_city
 from backend.deps import limiter
 from backend.microclimate import score_route_microclimate

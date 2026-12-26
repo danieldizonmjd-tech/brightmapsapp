@@ -8,12 +8,7 @@ from sqlalchemy import text
 
 from backend.db import AsyncSessionLocal
 from backend.deps import require_user
-from backend.models.comfort_profile import (
-    DEFAULT_COMFORT_WEIGHTS,
-    ComfortProfile,
-    ComfortProfileUpsert,
-    profile_from_row,
-)
+from backend.models.comfort_profile import (DEFAULT_COMFORT_WEIGHTS, ComfortProfile, ComfortProfileUpsert, profile_from_row)
 from backend.redis_store import async_get_json, async_set_json
 
 PROFILE_CACHE_TTL_S = 3600

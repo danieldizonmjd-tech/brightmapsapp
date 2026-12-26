@@ -13,12 +13,7 @@ import httpx
 from cachetools import TTLCache
 
 from backend.api_tracker import APIProvider, track
-from backend.config import (
-    GOOGLE_AIR_QUALITY_API_KEY,
-    GOOGLE_ELEVATION_API_KEY,
-    GOOGLE_MAPS_API_KEY,
-    GOOGLE_WEATHER_API_KEY,
-)
+from backend.config import (GOOGLE_AIR_QUALITY_API_KEY, GOOGLE_ELEVATION_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_WEATHER_API_KEY)
 from backend.aqi_scorer import pedestrian_aqi_label
 from backend.elevation import compute_gain_loss
 from backend.redis_store import async_get_json, async_set_json

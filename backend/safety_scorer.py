@@ -24,12 +24,7 @@ from backend.config import OVERPASS_URL
 from backend.geoutil import route_corridor_poly_str
 from backend.spatial_queries import fetch_safety_osm_data_postgis, should_use_postgis_for_polylines
 from backend.redis_store import RedisBackedTTLCache
-from backend.safety import (
-    fetch_crime_incidents,
-    is_in_atlanta_metro,
-    score_path_safety_from_incidents,
-    _haversine,
-)
+from backend.safety import (fetch_crime_incidents, is_in_atlanta_metro, score_path_safety_from_incidents, _haversine)
 from backend.solar import get_sun_position
 
 logger = logging.getLogger("brightmaps.safety_scorer")

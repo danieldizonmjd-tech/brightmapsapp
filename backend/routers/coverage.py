@@ -1,10 +1,7 @@
 """Active backend coverage endpoint."""
 from fastapi import APIRouter, Request
 
-from backend.city_coverage import (
-    get_active_cities,
-    active_city_for_point,
-)
+from backend.city_coverage import (get_active_cities, active_city_for_point)
 from backend.deps import limiter
 
 router = APIRouter()

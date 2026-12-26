@@ -12,16 +12,7 @@ from backend.field_mask_policy import PlaceDetailContext
 from backend.firebase_auth import public_firebase_config
 from backend.google_cache import cache_stats, cache_size, cache_purge_expired
 from backend.google_environment import fetch_google_current_weather
-from backend.places_service import (
-    FieldMaskPolicy,
-    VALID_PLACE_TYPES,
-    fetch_place_detail,
-    fetch_place_reviews,
-    fetch_places_autocomplete,
-    fetch_places_nearby,
-    fetch_places_text_search,
-    fetch_reverse_geocode,
-)
+from backend.places_service import (FieldMaskPolicy, VALID_PLACE_TYPES, fetch_place_detail, fetch_place_reviews, fetch_places_autocomplete, fetch_places_nearby, fetch_places_text_search, fetch_reverse_geocode)
 from backend.api_tracker import APIProvider, track as track_api
 from backend.usage_tracking import usage_snapshot
 from backend.transit import fetch_marta_train_arrivals

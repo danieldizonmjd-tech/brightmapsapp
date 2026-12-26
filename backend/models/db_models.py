@@ -1,21 +1,7 @@
 """SQLAlchemy ORM models for Phase 1 BrightMaps PostgreSQL tables."""
 from __future__ import annotations
 
-from sqlalchemy import (
-    BigInteger,
-    CheckConstraint,
-    Column,
-    DateTime,
-    Float,
-    ForeignKey,
-    Identity,
-    Index,
-    Integer,
-    PrimaryKeyConstraint,
-    Text,
-    UniqueConstraint,
-    text,
-)
+from sqlalchemy import (BigInteger, CheckConstraint, Column, DateTime, Float, ForeignKey, Identity, Index, Integer, PrimaryKeyConstraint, Text, UniqueConstraint, text)
 
 from backend.db import Base
 

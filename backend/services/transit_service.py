@@ -13,33 +13,10 @@ from backend.api_tracker import APIProvider, track
 from backend.config import GOOGLE_MAPS_API_KEY
 from backend.deps import EffectiveTier
 from backend.http_clients import get_google_routes_client
-from backend.models.transit import (
-    LatLng,
-    TransitLeg,
-    TransitLegDetail,
-    TransitRoute,
-    TransitRouteError,
-    TransitRouteRequest,
-    TransitRouteResponse,
-)
+from backend.models.transit import (LatLng, TransitLeg, TransitLegDetail, TransitRoute, TransitRouteError, TransitRouteRequest, TransitRouteResponse)
 from backend.redis_store import async_get_json, async_set_json
 from backend.services.first_last_mile import FirstLastMileRoute, duration_seconds, fetch_first_last_mile_pair
-from backend.services.transit_text import (
-    arrives_at_label,
-    clean_instruction,
-    comfort_label,
-    comfort_nudge,
-    distance_label,
-    duration_label,
-    headway_label,
-    leg_duration_label,
-    stop_count_label,
-    summary_label,
-    time_label,
-    total_distance_label,
-    vehicle_icon_label,
-    vehicle_type_label,
-)
+from backend.services.transit_text import (arrives_at_label, clean_instruction, comfort_label, comfort_nudge, distance_label, duration_label, headway_label, leg_duration_label, stop_count_label, summary_label, time_label, total_distance_label, vehicle_icon_label, vehicle_type_label)
 
 logger = logging.getLogger("brightmaps.transit.service")
 

@@ -150,11 +150,7 @@ async def apply_apple_server_notification(notification: dict) -> None:
     outside PRO_PRODUCT_IDS, or a notification that arrives before the app's
     own transaction-verify call has recorded the original_transaction_id).
     """
-    from backend.accounts import (
-        get_user_id_by_original_transaction,
-        record_pro_entitlement,
-        revoke_pro_entitlement,
-    )
+    from backend.accounts import (get_user_id_by_original_transaction, record_pro_entitlement, revoke_pro_entitlement)
 
     original_transaction_id = notification.get("original_transaction_id")
     notification_type = notification.get("notification_type")

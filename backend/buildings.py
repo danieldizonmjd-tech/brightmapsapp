@@ -8,12 +8,7 @@ from cachetools import TTLCache
 from backend.config import OVERPASS_URL, DEFAULT_BUILDING_HEIGHT, METERS_PER_LEVEL, BUILDING_CACHE_TTL
 from backend.geoutil import route_corridor_poly_str
 from backend.redis_store import async_get_json, async_set_json
-from backend.spatial_queries import (
-    fetch_buildings_bbox_postgis,
-    fetch_buildings_corridor_postgis,
-    should_use_postgis_for_bbox,
-    should_use_postgis_for_polylines,
-)
+from backend.spatial_queries import (fetch_buildings_bbox_postgis, fetch_buildings_corridor_postgis, should_use_postgis_for_bbox, should_use_postgis_for_polylines)
 
 logger = logging.getLogger("brightmaps.buildings")
 

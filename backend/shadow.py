@@ -26,10 +26,7 @@ from shapely.geometry import Point, Polygon, MultiPolygon, LineString, mapping
 from shapely.ops import unary_union, transform as _transform
 from shapely.prepared import prep
 
-from backend.solar import (
-    get_sun_position, get_shadow_length, get_shadow_direction,
-    SolarPositionCalculator, SunPosition
-)
+from backend.solar import (get_sun_position, get_shadow_length, get_shadow_direction, SolarPositionCalculator, SunPosition)
 
 # Meters per degree (latitude is constant; longitude varies with latitude)
 METERS_PER_DEG_LAT = 111_320.0

@@ -6,19 +6,10 @@ from datetime import datetime, timezone
 
 from shapely.geometry import LineString, Polygon
 
-from backend.shade.building_shadow import (
-    BuildingRecord,
-    compute_segment_building_shade,
-    project_shadow,
-)
+from backend.shade.building_shadow import (BuildingRecord, compute_segment_building_shade, project_shadow)
 from backend.shade.fusion import fuse_shade
 from backend.shade.season import seasonal_canopy_factor
-from backend.shade.solar import (
-    SolarPosition,
-    compute_solar_position,
-    shadow_direction_deg,
-    shadow_length_multiplier,
-)
+from backend.shade.solar import (SolarPosition, compute_solar_position, shadow_direction_deg, shadow_length_multiplier)
 
 
 class TestSolarPosition:

@@ -11,10 +11,7 @@ import httpx
 from typing import List, Tuple, Optional
 from cachetools import TTLCache
 from backend.config import ATLANTA_CRIME_SOCRATA_URL, CRIME_CACHE_TTL, FBI_API_KEY
-from backend.crime_pittsburgh import (
-    is_in_pittsburgh,
-    fetch_pittsburgh_incidents,
-)
+from backend.crime_pittsburgh import (is_in_pittsburgh, fetch_pittsburgh_incidents)
 from backend.redis_store import RedisBackedTTLCache
 
 logger = logging.getLogger("brightmaps.safety")

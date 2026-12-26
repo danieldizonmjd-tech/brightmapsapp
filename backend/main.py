@@ -76,12 +76,7 @@ async def lifespan(app: FastAPI):
             logger.warning("Coverage probe failed at startup: %s", e)
         if os.getenv("BRIGHTMAPS_PRELOAD_GRAPHS") == "1":
             try:
-                from backend.pedestrian_graph import (
-                    load_all_active_graphs,
-                    enrich_elevation,
-                    enrich_crime_density,
-                    get_loaded_slugs,
-                )
+                from backend.pedestrian_graph import (load_all_active_graphs, enrich_elevation, enrich_crime_density, get_loaded_slugs)
                 await load_all_active_graphs()
                 for slug in get_loaded_slugs():
                     try:
@@ -277,13 +272,7 @@ async def health_graph_memory():
     resident (LRU order, least-recently-used first). Added 2026-07-09 to
     make memory-budget/eviction/load-shedding behavior directly observable
     instead of only inferable from log lines."""
-    from backend.pedestrian_graph import (
-        MEMORY_BUDGET_BYTES,
-        LOAD_SHED_RSS_THRESHOLD_BYTES,
-        _current_rss_bytes,
-        get_loaded_slugs,
-        should_load_shed,
-    )
+    from backend.pedestrian_graph import (MEMORY_BUDGET_BYTES, LOAD_SHED_RSS_THRESHOLD_BYTES, _current_rss_bytes, get_loaded_slugs, should_load_shed)
     rss = _current_rss_bytes()
     return {
         "rss_bytes": rss,

@@ -11,29 +11,9 @@ from typing import Any, Awaitable, Callable, Optional
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.models.classification_models import (
-    CanopyWalkTier,
-    ClassificationKey,
-    RouteClassification,
-    RouteClassificationResult,
-    TravelMode,
-)
+from backend.models.classification_models import (CanopyWalkTier, ClassificationKey, RouteClassification, RouteClassificationResult, TravelMode)
 from backend.redis_store import async_get_json, async_set_json
-from backend.services.route_classifier import (
-    check_ada_accessible,
-    classify_canopy_walk,
-    classify_designated_trail,
-    classify_greenest,
-    classify_heritage_culture,
-    classify_low_traffic,
-    classify_most_direct,
-    classify_mostly_flat,
-    classify_passes_through_park,
-    classify_paved_all_the_way,
-    classify_protected_from_traffic,
-    classify_shade_optimized,
-    classify_waterfront,
-)
+from backend.services.route_classifier import (check_ada_accessible, classify_canopy_walk, classify_designated_trail, classify_greenest, classify_heritage_culture, classify_low_traffic, classify_most_direct, classify_mostly_flat, classify_passes_through_park, classify_paved_all_the_way, classify_protected_from_traffic, classify_shade_optimized, classify_waterfront)
 
 log = logging.getLogger("brightmaps.route_classification")
 

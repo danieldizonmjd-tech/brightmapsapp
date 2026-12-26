@@ -4,11 +4,7 @@ from fastapi import APIRouter, Header
 
 from backend.deps import require_user
 from backend.models.comfort_profile import ComfortProfileResponse, ComfortProfileUpsert
-from backend.services.comfort_profile_service import (
-    compute_weights_from_profile,
-    get_profile,
-    upsert_profile,
-)
+from backend.services.comfort_profile_service import (compute_weights_from_profile, get_profile, upsert_profile)
 
 router = APIRouter(prefix="/profile", tags=["comfort-profile"])
 
